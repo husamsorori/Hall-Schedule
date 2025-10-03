@@ -1,0 +1,118 @@
+﻿
+/* CSS to style the side menu with a purple theme and hover effects */
+/* CSS to style the side menu with a purple background and correct layout for a sidebar */
+/*.nav-tabs {
+    flex-direction: column;
+    width: 200px;
+    max-height: 100vh;*/ /* تحديد الحد الأقصى للارتفاع */
+    /*background-color: #5a189a;*/ /* Purple background for the sidebar */
+    /*position: fixed;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    color: #fff;
+    overflow-y: auto;*/ /* Enable vertical scrolling */
+    /*overflow-x: hidden;*/ /* Disable horizontal scrolling */
+   
+/*}
+    .nav-tabs .logo {
+        background-color: #fff;
+        position: sticky;
+        top: 0;*/ /* يثبت العنصر في أعلى القائمة */
+        /*z-index: 1000;*/ /* يجعل العنصر فوق باقي العناصر */
+        /*padding: 0;*/ /* إزالة الحشوة الزائدة */
+        /*margin: 0;*/ /* إزالة الهوامش الزائدة */
+        /*width: 100%;*/ /* يجعل العرض يتناسب مع عرض القائمة */
+        /*height: auto;*/ /* الحفاظ على نسب أبعاد الصورة */
+        /*box-sizing: border-box;*/ /* حساب الحشوات والهوامش داخل العرض */
+    /*}
+
+        .nav-tabs .logo img {
+            width: 100%;*/ /* الصورة تأخذ كامل عرض الحاوية */
+            /*height: auto;*/ /* الحفاظ على نسب الأبعاد الأصلية للصورة */
+            /*display: block;*/ /* إزالة المسافات الزائدة أسفل الصورة */
+        /*}*/
+
+        .nav-tabs {
+    flex-direction: column;
+    width: 200px;
+    max-height: 100vh; /* تحديد الحد الأقصى للارتفاع */
+    background-color: #5a189a; /* Purple background for the sidebar */
+    position: fixed;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    color: #fff;
+    overflow-y: auto; /* Enable vertical scrolling */
+    overflow-x: hidden; /* Disable horizontal scrolling */
+}
+
+.nav-tabs .logo {
+    background-color: #fff;
+    position: sticky;
+    top: 0; /* يثبت العنصر في أعلى القائمة */
+    z-index: 1000; /* يجعل العنصر فوق باقي العناصر */
+    padding: 0; /* إزالة الحشوة الزائدة */
+    margin: 0; /* إزالة الهوامش الزائدة */
+    width: 100%; /* يجعل العرض يتناسب مع عرض القائمة */
+    height: auto; /* الحفاظ على نسب أبعاد الصورة */
+    box-sizing: border-box; /* حساب الحشوات والهوامش داخل العرض */
+}
+
+.nav-tabs .logo img {
+    width: 100%; /* الصورة تأخذ كامل عرض الحاوية */
+    height: auto; /* الحفاظ على نسب الأبعاد الأصلية للصورة */
+    display: block; /* إزالة المسافات الزائدة أسفل الصورة */
+    object-fit: cover; /* لضبط الصورة بشكل ملائم داخل المساحة المخصصة */
+}
+
+
+.nav-tabs .nav-item {
+    margin-bottom: 0;
+    text-align: center;
+    list-style-type: none; /* إزالة النقاط */
+}
+
+.nav-tabs .nav-link {
+    color: #ffffff; /* White color for the links */
+    background-color: transparent; /* Transparent to match the sidebar */
+    border: none;
+    border-radius: 0;
+    padding: 0.75rem 1rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+    .nav-tabs .nav-link:hover {
+        background-color: #ffffff; /* Slightly lighter purple on hover */
+        color: black; /* Keep the text white on hover */
+    }
+
+    .nav-tabs .nav-link.active {
+        background-color: #4b126a; /* Darker purple for the active link */
+        color: #ffffff; /* White text for the active link */
+    }
+
+/* Adjust main content to avoid overlap with the sidebar */
+.container {
+    margin-right: 220px; /* Space for the sidebar width */
+}
+
+.container-fluid {
+    /* محاذاة العناصر إلى اليمين */
+    align-items: center; /* محاذاة العناصر عموديًا في المنتصف */
+    /* مساحة بين العناصر */
+    direction: rtl; /* لتغيير اتجاه النصوص إذا كانت باللغة العربية */
+    margin-right: 0; /* إضافة مسافة من الحافة اليمنى */
+}
+
+    /* تأثير hover */
+    .container-fluid:hover {
+        background-color: #8a2be2; /* خلفية بنفسجية عند المرور */
+        color: #fff; /* تغيير لون النص إلى الأبيض */
+        border-radius: 5px;
+    }
+
+
+
+

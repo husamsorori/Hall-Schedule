@@ -1,0 +1,72 @@
+﻿@model hall_schuiling.Models.College
+
+@{
+    ViewData["Title"] = "Create";
+
+    Layout = null;
+}
+<div class="header">
+    <h1>اضافة كلية</h1>
+    <a asp-action="Index" class="close-btn">&times;</a>
+</div>
+<form id="formModal" onsubmit="submitForm('Colleges', @Model?.Id); return false;" class="editform">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="form-group">
+                        <label asp-for="Name" class="control-label"></label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="BuildingId" class="control-label">المبنى</label>
+                        <select asp-for="BuildingId" class="form-control" asp-items="@ViewBag.Buildings" > </select>
+                        <span asp-validation-for="BuildingId" class="text-danger"></span>
+                    </div>
+                
+        
+            <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">الغاء</button>
+                    <button type="submit" class="btn btn-primary">اضافة </button>
+            </div>
+            </form>
+ 
+
+@* @{
+    ViewData["Title"] = "Create";
+    Layout = null;
+}
+
+
+<div class="header">
+    <h1>اضافة كلية</h1>
+    <a href="#" class="close-btn">&times;</a>
+</div>
+<br />
+<form asp-action="Create" class="editform">
+    
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="BuildinId" class="control-label"></label>
+                <input asp-for="BuildinId" class="form-control" />
+                <span asp-validation-for="BuildinId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+   
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+ *@

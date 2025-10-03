@@ -1,0 +1,162 @@
+﻿@model Hall_Schedule.Models.User_Login
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = null;
+}
+
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>واجهة تسجيل الدخول</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+            ;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-container {
+            margin-left: 40px; /* زيادة المسافة بين الصورة و form */
+        }
+
+            .image-container img {
+                width: 300px;
+                height: auto;
+            }
+
+        .form-container {
+            background-color: #fff;
+            border: 1px solid #815dc0; /* تغيير اللون إلى البنفسجي */
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+
+            .form-container h1 {
+                font-size: 50px;
+                color: #815dc0;
+                text-align: center;
+                margin-bottom: 40px;
+            }
+
+            .form-container input {
+                width: 90%; /* تقصير الطول */
+                padding: 15px; /* زيادة العرض */
+                margin: 5px;
+                border: 1px solid #ccc;
+            }
+
+
+
+
+            .form-container .password-icon input {
+                font-size: 10px; /* تصغير حجم النص */
+            }
+
+
+        .actions .btn {
+            background-color: #fff;
+            color: black;
+            border: 1px solid #5e2882;
+        }
+
+        .form-container button {
+            width: 47%;
+            padding: 8px;
+            background-color: #815dc0;
+            color: #fff;
+            border: none;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 60px;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+            .form-container button:hover {
+                background-color: #472065;
+                color: #fff;
+            }
+
+        .form-container .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+            .form-container .actions a {
+                text-align: center;
+                color: #5e2882;
+                text-decoration: none;
+                font-size: 16px;
+                width: 20%;
+                padding: 10px;
+                background-color: #fff;
+                border: 1px solid #5e2882;
+                display: inline-block;
+            }
+
+        .input-error {
+            border: 2px solid #dc3545 !important;
+            background-color: #ffe6e6;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h1>مرحباً بكم!</h1>
+            <form asp-action="Login" method="post">
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger text-white" style="background-color: #dc3545; border-color: #b52b38;">
+                        @* <strong>هناك خطأ في البيانات المدخلة!</strong> *@
+                        <ul>
+                            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <li>@error.ErrorMessage</li>
+                            }
+                        </ul>
+                    </div>
+                }
+
+                <div class="form-group">
+                    <label asp-for="User_name" class="control-label">اسم المستخدم</label>
+                    <input asp-for="User_name" class="form-control @(ViewData.ModelState.ContainsKey("User_name") && ViewData.ModelState["User_name"].Errors.Count > 0 ? "input-error" : "")" />
+                    <span asp-validation-for="User_name" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Password" class="control-label">كلمة المرور</label>
+                    <input asp-for="Password" type="password" class="form-control @(ViewData.ModelState.ContainsKey("Password") && ViewData.ModelState["Password"].Errors.Count > 0 ? "input-error" : "")" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+               
+            </form>
+        </div>
+        <div class="image-container">
+            <img src="/images/22.png" alt="شعار البرنامج">
+        </div>
+    </div>
+</body>
+</html>

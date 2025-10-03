@@ -1,0 +1,129 @@
+﻿
+
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Hall_Schedule</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/admain.css" />
+    <link rel="stylesheet" href="~/css/layout.css" />
+    <link rel="stylesheet" href="~/css/create bullding.css" />
+
+   @*  <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" /> *@
+    <link rel="stylesheet" href="~/Hall_Schedule.styles.css" asp-append-version="true" />
+   
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            @*   <div class="container-fluid">
+                 <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">الرئيسية</a>
+                    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">استعراض الجدول</a>
+                    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">معلومات الجدول</a>
+                    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">تواصل  معنا</a> 
+
+             
+                  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon">تالنتلنالت</span>
+                </button>  *
+                </div>   *@
+
+                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    
+                   @*  <ul class="nav-tabs">
+                    
+                      <div class="logo">
+                            <img src="~/images/22.png">
+
+                        </div>
+                       
+                  @*       
+                    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">الرئيسية</a>
+                    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">استعراض الجدول</a>
+                    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">معلومات الجدول</a>
+                    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">تواصل  معنا</a> *
+
+                   
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Buildings" asp-action="Index">المباني</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Colleges" asp-action="Index">الكليات</a>
+                        </li>
+                       
+                   
+                         <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Departments" asp-action="Index">الأقسام</a>
+                        </li>
+                     <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="FacultyMembers" asp-action="Index">أعضاء هيئة التدريس</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="FacultyMembersTimes" asp-action="Index">أوقات أعضاء هيئة التدريس</a>
+                        </li>
+                        
+                            <a class="nav-link text-dark" asp-area="" asp-controller="FecultyMemberOfTheGroups" asp-action="Index">أعضاء هيئة التدريس للمجموعات</a>
+                        
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Groups" asp-action="Index">المجموعات</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Halls" asp-action="Index">القاعات</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="HallTimes" asp-action="Index">أوقات القاعات</a>
+                        </li>
+                        
+                            <a class="nav-link text-dark" asp-area="" asp-controller="LectureScheduleDetails" asp-action="Index">تفاصيل جدول المحاضرات</a>
+                       
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="LectureSchedules" asp-action="Index">جدول المحاضرات</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Levels" asp-action="Index">المستويات</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Reservations" asp-action="Index">الحجز</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Semesters" asp-action="Index">الترم</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="SpecializationDays" asp-action="Index">أيام التخصص</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Specializations" asp-action="Index">التخصص</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Students" asp-action="Index">الطلاب</a> 
+                        </li>
+                    </ul> *@
+                    <partial name="_LoginPartial.cshtml" />
+                </div> 
+           
+        </nav>
+    </header>
+   
+        @* <main role="main" class="pb-3"> *@
+    <main class="mainc">
+            @RenderBody()
+        </main>
+ 
+
+  @*   <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2024 - Hall_Schedule - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer> *@
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

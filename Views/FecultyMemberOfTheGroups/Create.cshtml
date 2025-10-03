@@ -1,0 +1,33 @@
+﻿@model hall_schuiling.Models.FecultyMemberOfTheGroup
+
+@{
+    ViewData["Title"] = "Create";
+
+    Layout = null;
+}
+
+
+<div class="header">
+    <h1>اضافة اعضاء هيئة التدريس للمجموعات</h1>
+    <a asp-action="Index" class="close-btn">&times;</a>
+</div>
+<br />
+        <form asp-action="Create" class="editform">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="FacultyMemberId" class="control-label"></label>
+                <select asp-for="FacultyMemberId" class ="form-control" asp-items="ViewBag.FacultyMemberId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="GroupId" class="control-label"></label>
+                <select asp-for="GroupId" class ="form-control" asp-items="ViewBag.GroupId"></select>
+            </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">الغاء</button>
+        <button type="submit" class="btn btn-primary">اضافة </button>
+    </div>
+        </form>
+ 
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

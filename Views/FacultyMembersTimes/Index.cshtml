@@ -1,0 +1,118 @@
+﻿@model IEnumerable<hall_schuiling.Models.FacultyMembersTime>
+
+@{
+    ViewData["Title"] = "IFacultyMembersTimendex";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>اوقات الدكاترة</h1>
+
+<div class="table-container">
+    @* <button onclick="showCreatDialog()" class="btn">إضافة</button>  *@
+    <button onclick="showFormDialog('FacultyMembersTimes')" class="btn">تحديد الأيام والأوقات</button>
+
+@*     <button class="btn" onclick="showCreatDialog()">تحديد الأيام والأوقات</button>
+ *@    <table>
+        <thead class="fixed-header">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NumberOfHour)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Days)
+            </th>
+            <th>
+              عضو هيئه التدريس
+            </th>
+            <th>
+العمليات
+            </th>
+
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NumberOfHour)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Days)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FacultyMember.Name)
+            </td>
+                <td>
+                        <a class="btn btn-primary" onclick="showFormDialog('FacultyMembersTimes',@item.Id)">تعديل</a> |
+                        <a class="btn btn-primary" onclick="showDeleteDialog('@item.Id')">حذف</a>
+                    </td>
+        </tr>
+}
+    </tbody>
+</table>
+</div>
+@Html.Partial("~/Views/Service/show.cshtml")
+
+<script>
+    function showCreatDialog() {
+        $.ajax({
+            url: '/FacultyMembersTimes/Create',  // تأكد من أن هذا هو الـ Action الصحيح
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script>
+@Html.Partial("~/Views/Service/show.cshtml")
+
+<script>
+    function showCreatDialog() {
+        $.ajax({
+            url: '/FacultyMembersTimes/Create2',  // تأكد من أن هذا هو الـ Action الصحيح
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script>
+<script>
+    function showEditDialog(id) {
+        $.ajax({
+            url: '/FacultyMembersTimes/Edit/' + id,  // قم بتمرير المعرف (ID) الخاص بالقاعة التي تريد تعديلها
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script>
+<script>
+    function showDeleteDialog(id) {
+        $.ajax({
+            url: '/FacultyMembersTimes/Delete/' + id,  // قم بتمرير المعرف (ID) الخاص بالقاعة التي تريد تعديلها
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script>

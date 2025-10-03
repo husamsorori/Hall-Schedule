@@ -1,0 +1,109 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    Layout = "~/Views/Shared/_Layout-admin.cshtml";
+}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background-color: white;
+    }
+
+    .container {
+        width: 60%;
+        margin: 50px auto;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .text-section {
+        flex: 1;
+        text-align: right; /* النص على اليمين */
+    }
+
+    .logo {
+        margin-left: 20px; /* مسافة بين النص والصورة */
+    }
+
+        .logo img {
+            max-width: 150px; /* حجم الصورة */
+            height: auto;
+        }
+
+    .buttons {
+        margin-top: 20px;
+        margin-left: 250px;
+       
+    }
+
+    button {
+        background-color: #6a0dad;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        margin: 5px;
+    }
+
+        button:hover {
+            background-color: #5c0bb1;
+        }
+</style>
+
+<div class="container">
+    <div class="content">
+        <div class="text-section">
+            <div class="greeting">مرحبًا بك</div>
+            <div class="name">
+               @*  @{
+                    var userName = Context.Session.GetString("UserName");
+                } *@
+              @*   @if (!string.IsNullOrEmpty(userName))
+                {
+                    <text>أ.د/ @userName</text>
+                }
+                else
+                {
+                    <text>لم يتم تسجيل الدخول</text>
+                } *@
+            </div>
+            <div class="buttons">
+                <button onclick="showFormDialog('FacultyMembers')" class="button">ادخال البيانات</button>
+           
+                <button class="button" onclick="showCreatDialog()">تحديد الأيام والأوقات</button>
+            </div>
+        </div>
+        <div class="logo">
+            <img src="~/images/22.png" alt="Logo">
+        </div>
+    </div>
+</div>
+
+@Html.Partial("~/Views/Service/show.cshtml")
+
+<script>
+    function showCreatDialog() {
+        $.ajax({
+            url: '/FacultyMembersTimes/Create',  // تأكد من أن هذا هو الـ Action الصحيح
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script>

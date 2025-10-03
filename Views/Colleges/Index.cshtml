@@ -1,0 +1,160 @@
+﻿@model IEnumerable<hall_schuiling.Models.College>
+
+
+@{
+    Layout = "_Layout"; // استبدل "_Layout" باسم الـ layout الخاص بك
+}
+
+
+<h1>الكليات</h1>
+
+<div class="table-container">
+    <button onclick="showFormDialog('Colleges')" class="btn">إضافة</button>
+    <table id="specializationsTable">
+    <thead class="fixed-header">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                المبنى
+            </th>
+            <th>
+العمليات
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Building.Name)
+            </td>
+                <td>
+                        <a class="btn btn-primary" onclick="showFormDialog('Colleges',@item.Id)">تعديل</a> |
+                        <a class="btn btn-primary" onclick="showDeleteDialog('@item.Id')">حذف</a>
+                </td>
+        </tr>
+}
+    </tbody>
+</table>
+</div>
+@Html.Partial("~/Views/Service/show.cshtml")
+
+@section Scripts{
+   @*  <script>
+                function showCreatDialog() {
+            $.ajax({
+                url: '/Colleges/Create',
+                type: 'GET',
+                success: function (result) {
+                    $('#editPartialContainer').html(result);
+                    $('#editModal').modal('show');
+                },
+                error: function (xhr, status, error) {
+                    // إذا كان هناك خطأ في تحميل الـ Partial View، يمكنك هنا معالجة الخطأ
+                    alert("حدث خطأ أثناء تحميل المحتوى: " + error);
+                }
+            });
+
+            // هذه الدالة للتعامل مع تقديم النموذج
+            $('#myModal').on('submit', 'form', function (e) {
+                e.preventDefault(); // منع الإرسال الافتراضي للنموذج
+                var formData = $(this).serialize();
+
+                $.ajax({
+                    url: $(this).attr('action'), // URL من النموذج
+                    type: 'POST',
+                    data: formData,
+                    success: function (response) {
+                        // في حال النجاح، يمكنك إغلاق الـ Modal أو تحديث الصفحة
+                        $('#myModal').modal('hide');
+                        // يمكنك إضافة كود لتحديث الصفحة أو عرض رسالة نجاح
+                    },
+                    error: function (xhr) {
+                        // إذا كان هناك خطأ، عرض رسالة في الـ Modal
+                        var errors = xhr.responseJSON; // تأكد من أن لديك رسالة خطأ JSON من الخادم
+                        var errorMessage = "حدث خطأ: ";
+
+                        if (errors && typeof errors === 'object') {
+                            $.each(errors, function (key, value) {
+                                errorMessage += value + " "; // اجمع رسائل الخطأ
+                            });
+                        } else {
+                            errorMessage += xhr.statusText; // إذا لم يكن هناك تفاصيل إضافية
+                        }
+
+                        $('#content').append('<div class="alert alert-danger">' + errorMessage + '</div>');
+                    }
+                });
+            });
+        }
+
+        // function showCreatDialog() {
+        //     $.ajax({
+        //         url: '/Colleges/Create',  // تأكد من أن هذا هو الـ Action الصحيح
+        //         type: 'GET',
+        //         success: function (result) {
+        //             // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+        //             $('#content').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+        //             // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+        //             $('#myModal').modal('show');
+        //         }
+        //     });
+        // }        
+        
+        // function showCreatDialog() {
+        //     $.ajax({
+        //         url: '/Colleges/Create',  // تأكد من أن هذا هو الـ Action الصحيح
+        //         type: 'GET',
+        //         success: function (result) {
+        //             // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+        //             $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+        //             // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+        //             $('#editModal').modal('show');
+        //         }
+        //     });
+        // }
+
+        function showEditDialog(id) {
+            $.ajax({
+                url: '/Colleges/Edit/' + id,  // قم بتمرير المعرف (ID) الخاص بالقاعة التي تريد تعديلها
+                type: 'GET',
+                success: function (result) {
+                    // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                    $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                    // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                    $('#editModal').modal('show');
+                }
+            });
+        }
+
+         *@
+    <script>
+              function showDeleteDialog(id) {
+            $.ajax({
+                url: '/Colleges/Delete/' + id,  // قم بتمرير المعرف (ID) الخاص بالقاعة التي تريد تعديلها
+                type: 'GET',
+                success: function (result) {
+                    // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                    $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                    // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                    $('#editModal').modal('show');
+                }
+            });
+        }
+    </script>
+
+
+   @*  @Html.Partial("~/Views/Service/show.cshtml") *@
+}
+
+
+

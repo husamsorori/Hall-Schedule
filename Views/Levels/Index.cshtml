@@ -1,0 +1,74 @@
+﻿@* @model IEnumerable<hall_schuiling.Models.Level>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout-admin.cshtml";
+}
+
+<h1>المستويات</h1>
+
+<table >
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Specialization)
+            </th>
+            <th>
+                <a href="#" class="btn btn-primary" onclick="showCreatDialog()">اضافة</a>
+
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Specialization.Id)
+            </td>
+                <td>
+                    <a class="btn btn-primary" onclick="showEditDialog('@item.Id')">تعديل</a> |
+                    <a class="btn btn-primary" asp-action="Delete" asp-route-id="@item.Id">حذف</a>
+                </td>
+        </tr>
+}
+    </tbody>
+</table>
+@Html.Partial("~/Views/Service/show.cshtml")
+
+<script>
+    function showCreatDialog() {
+        $.ajax({
+            url: '/Levels/Create',  // تأكد من أن هذا هو الـ Action الصحيح
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script>
+<script>
+    function showEditDialog(id) {
+        $.ajax({
+            url: '/Levels/Edit/' + id,  // قم بتمرير المعرف (ID) الخاص بالقاعة التي تريد تعديلها
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script>
+ *@

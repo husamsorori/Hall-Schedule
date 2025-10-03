@@ -1,0 +1,89 @@
+﻿@* @model IEnumerable<hall_schuiling.Models.Semester>
+
+@{
+    ViewData["Title"] = "Semester";
+    Layout = "~/Views/Shared/_Layout-admin.cshtml";
+}
+
+<h1>الترم</h1>
+
+<table >
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+              
+            </th>
+            <th>
+                <a href="#" class="btn btn-primary" onclick="showCreatDialog()">اضافة</a>
+
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+          
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+                <td>
+                    <a class="btn btn-primary" onclick="showEditDialog('@item.Id')">تعديل</a> |
+                    <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.Id"
+                       onclick="return confirm('هل أنت متأكد أنك تريد الحذف؟');">
+                        حذف
+                    </a>
+                </td>
+
+        </tr>
+}
+    </tbody>
+</table>
+@Html.Partial("~/Views/Service/show.cshtml")
+
+<script>
+    function showCreatDialog() {
+        $.ajax({
+            url: '/Semesters/Create',  // تأكد من أن هذا هو الـ Action الصحيح
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script>
+<script>
+    function showEditDialog(id) {
+        $.ajax({
+            url: '/Semesters/Edit/' + id,  // قم بتمرير المعرف (ID) الخاص بالقاعة التي تريد تعديلها
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script>
+<script>
+    function showDeletDialog(id) {
+        $.ajax({
+            url: '/Semesters/Edit/' + id,  // قم بتمرير المعرف (ID) الخاص بالقاعة التي تريد تعديلها
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script>
+ *@

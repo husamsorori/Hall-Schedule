@@ -1,0 +1,100 @@
+﻿@model hall_schuiling.Models.Hall
+
+@{
+    ViewData["Title"] = "إضافة قاعة";
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <style>
+        /* Your custom styles */
+    </style>
+    <script>
+        // Your JavaScript for handling dynamic inputs and validations
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>إضافة قاعة</h1>
+            <a href="#" class="close-btn">&times;</a>
+        </div>
+        <form method="post" asp-action="Create">
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <li>@error.ErrorMessage</li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            <div class="form-group">
+                <label for="building">المبنى</label>
+                <select id="building" name="Building" asp-for="Building" onchange="checkCustomOption('building', 'custom-building', 'save-building')">
+                    <option value="" selected disabled>اختر</option>
+
+                    @foreach (var building in ViewBag.Buildings as List<string>)
+                    {
+                        <option value="@building">@building</option>
+                    }
+                    <option value="new">إضافة جديد</option>
+                </select>
+                <input type="text" id="custom-building" name="custom-building" placeholder="أدخل اسم المبنى">
+                <button type="button" id="save-building" onclick="addCustomOption('building', 'custom-building', 'save-building')">حفظ</button>
+            </div>
+
+            <div class="form-group">
+                <label for="floor">الدور</label>
+                <select id="floor" name="Floor" asp-for="Address" onchange="checkCustomOption('floor', 'custom-floor', 'save-floor')">
+                    <option value="" selected disabled>اختر</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="new">إضافة جديد</option>
+                </select>
+                <input type="text" id="custom-floor" name="custom-floor" placeholder="أدخل رقم الدور">
+                <button type="button" id="save-floor" onclick="addCustomOption('floor', 'custom-floor', 'save-floor')">حفظ</button>
+            </div>
+
+            <div class="form-group">
+                <label for="hall-name">اسم القاعة</label>
+                <select id="hall-name" name="HallName" asp-for="Name" onchange="checkCustomOption('hall-name', 'custom-hall-name', 'save-hall-name')">
+                    <option value="" selected disabled>اختر</option>
+                    <option value="304">304</option>
+                    <option value="307">307</option>
+                    <option value="new">إضافة جديد</option>
+                </select>
+                <input type="text" id="custom-hall-name" name="custom-hall-name" placeholder="أدخل اسم القاعة">
+                <button type="button" id="save-hall-name" onclick="addCustomOption('hall-name', 'custom-hall-name', 'save-hall-name')">حفظ</button>
+            </div>
+
+            <div class="form-group">
+                <label for="capacity">سعة القاعة</label>
+                <select id="capacity" name="Capacity" asp-for="capacity" onchange="checkCustomOption('capacity', 'custom-capacity', 'save-capacity')">
+                    <option value="" selected disabled>اختر</option>
+                    @foreach (var capacity in ViewBag.Capacities as List<int>)
+                    {
+                        <option value="@capacity">@capacity</option>
+                    }
+                    <option value="new">إضافة جديد</option>
+                </select>
+                <input type="text" id="custom-capacity" name="custom-capacity" placeholder="أدخل سعة القاعة">
+                <button type="button" id="save-capacity" onclick="addCustomOption('capacity', 'custom-capacity', 'save-capacity')">حفظ</button>
+            </div>
+
+            <div class="buttons">
+                <button type="button" class="add">إضافة قاعة أخرى</button>
+                <button type="submit" class="accept">موافق</button>
+                <button type="button" class="cancel" onclick="resetForm()">إلغاء</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

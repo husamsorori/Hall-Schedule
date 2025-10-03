@@ -1,0 +1,113 @@
+﻿@model IEnumerable<hall_schuiling.Models.Building>
+
+@{
+    ViewData["Title"] = "Index";
+   
+     Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1> المباني</h1>
+<div class="table-container">
+    <button onclick="showFormDialog('Buildings')" class="btn">إضافة</button>
+
+@*     <button onclick="showCreatDialog()" class="btn">إضافة</button>
+ *@<table id="specializationsTable">
+        <thead class="fixed-header">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NumberOfFloors)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NumberOfHalls)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Address)
+            </th>
+            
+            <th>
+               @*  <a href="#" class="btn btn-primary" onclick="showCreatDialog()">اضافة</a> *@
+               العمليات
+
+                @* <a class="btn btn-primary" asp-action="Create"> اضافة</a> *@
+                </th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NumberOfFloors)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NumberOfHalls)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Address)
+                </td>
+                <td>
+                        <a class="btn btn-primary" onclick="showFormDialog('Buildings',@item.Id)">تعديل</a> |
+
+                    @* <a class="btn btn-primary" onclick="showEditDialog('@item.Id')">تعديل</a> | *@
+                        <a class="btn btn-primary" onclick="showDeleteDialog('@item.Id')">حذف</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+ @Html.Partial("~/Views/Service/show.cshtml")
+    @*
+ *@</div>
+<script>
+//     function showCreatDialog() {
+//         $.ajax({
+//             url: '/Buildings/Create',  // تأكد من أن هذا هو الـ Action الصحيح
+//             type: 'GET',
+//             success: function (result) {
+//                 // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+//                 $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+//                 // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+//                 $('#editModal').modal('show');
+//             }
+//         });
+//     }
+// </script>
+@* <script>
+    function showEditDialog(id) {
+        $.ajax({
+            url: '/Buildings/Edit/' + id,  // قم بتمرير المعرف (ID) الخاص بالقاعة التي تريد تعديلها
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script>*@
+<script>
+    function showDeleteDialog(id) {
+        $.ajax({
+            url: '/Buildings/Delete/' + id,  // قم بتمرير المعرف (ID) الخاص بالقاعة التي تريد تعديلها
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script>

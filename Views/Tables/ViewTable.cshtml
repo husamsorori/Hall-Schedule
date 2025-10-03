@@ -1,0 +1,191 @@
+﻿@model IEnumerable<Hall_Schedule.Models.Table>
+
+@{
+    ViewData["Title"] = "ViewTable";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<style>
+
+
+
+
+
+    .search-bar {
+    margin: 20px auto;
+    max-width: 600px;
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    }
+
+    .search-bar input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 0 5px 5px 0;
+    outline: none;
+    }
+
+    .search-bar button {
+    padding: 10px;
+    background-color: #4a3db4;
+    color: #fff;
+    border: none;
+    border-radius: 5px 0 0 5px;
+    cursor: pointer;
+    }
+
+    .table-list {
+    max-width: 600px;
+    margin: 20px auto;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    }
+
+    .table-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+    }
+
+    .table-item:last-child {
+    border-bottom: none;
+    }
+
+    .table-item:hover {
+    background-color: #f0f0f0;
+    }
+
+    .table-item span {
+    font-size: 16px;
+    margin-left: auto;
+    }
+
+    .table-item button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #4a3db4;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    }
+
+    .table-item button img {
+    height: 20px;
+    }
+</style>
+
+
+<div class="table-container">
+    <div class="search-bar">
+        <button>🔍</button>
+        <input type="text" id="searchInput" placeholder="بحث باسم الجدول">
+    </div>
+    <button onclick="showCreatDialog()" class="btn">إضافة</button>
+    <table id="specializationsTable">
+        <thead class="fixed-header">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.SpecializationId)
+                </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.Level)
+                </th> 
+           
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+
+            <td>
+                        @Html.DisplayFor(modelItem => item.SpecializationId) @* هنا يتم تخزين التخصص *@
+            </td>
+
+                     <td>
+                        @Html.DisplayFor(modelItem => item.Level) @* المستوى *@
+                    </td> 
+                 
+        </tr>
+}
+    </tbody>
+</table>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.getElementById('searchInput');
+        const table = document.getElementById('specializationsTable');
+        const tbody = table.querySelector('tbody');
+
+        searchInput.addEventListener('input', function () {
+            const filter = searchInput.value.toLowerCase();
+            const rows = tbody.getElementsByTagName('tr');
+
+            for (let row of rows) {
+                let found = false;
+                // نبحث فقط في الخلايا التي تحتوي على بيانات (تجاهل عمود العمليات)
+                const cells = row.querySelectorAll('td:not(:last-child)');
+
+                for (let cell of cells) {
+                    const cellValue = cell.textContent.toLowerCase();
+                    if (cellValue.includes(filter)) {
+                        found = true;
+                        break;
+                    }
+                }
+
+                row.style.display = found ? '' : 'none';
+            }
+        });
+    });
+</script>
+@* 
+    <button>
+        <img src="icon.png" alt="Icon">
+        انشاء جدول
+    </button>
+    <div class="table-list">
+        <div class="table-item">
+
+            <span> البال</span>
+            <span>
+                تالتا @* هنا يتم تخزين التخصص *
+            </span><span>
+                لتالالت @* المستوى *
+            </span>
+        </div>
+    @foreach (var item in Model)
+    {
+        <div class="table-list">
+            <div class="table-item">
+
+            <span> @Html.DisplayFor(modelItem => item.Name)</span>
+                <span>
+                    @Html.DisplayFor(modelItem => item.SpecializationId) @* هنا يتم تخزين التخصص *
+                </span><span>
+                    @Html.DisplayFor(modelItem => item.Level) @* المستوى *
+                </span>
+        </div>
+   
+       
+    </div>
+    }
+</div> *@

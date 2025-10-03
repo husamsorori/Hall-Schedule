@@ -1,0 +1,68 @@
+﻿@model hall_schuiling.Models.Student
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = null;
+}
+
+
+<div class="header">
+    <h1>تعديل بيانات الطالب </h1>
+    <a asp-action="Index" class="close-btn">&times;</a>
+</div>
+<br />
+<form id="formModal" onsubmit="submitForm('Students', @Model?.Id); return false;" class="editform">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+    <div class="form-group">
+        <label asp-for="Email" class="control-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+            <div class="form-group">
+                <label asp-for="AcademicNumber" class="control-label"></label>
+                <input asp-for="AcademicNumber" class="form-control" />
+                <span asp-validation-for="AcademicNumber" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+        <label asp-for="WhatsappNumber" class="control-label"> رقم الواتس اب</label>
+                <input asp-for="WhatsappNumber" class="form-control" />
+                <span asp-validation-for="WhatsappNumber" class="text-danger"></span>
+            </div>
+    <div class="form-group">
+        <label asp-for="Spesio" class="control-label"> رقم الواتس اب</label>
+        <input asp-for="Spesio" class="form-control" />
+        <span asp-validation-for="Spesio" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Level" class="control-label"> رقم الواتس اب</label>
+        <input asp-for="Level" class="form-control" />
+        <span asp-validation-for="Level" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+                <label asp-for="Account" class="control-label"></label>
+                <input asp-for="Account" class="form-control" />
+                <span asp-validation-for="Account" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+        <label asp-for="GroupId" class="control-label">المجموعة</label>
+                <select asp-for="GroupId" class="form-control" asp-items="ViewBag.GroupId"></select>
+                <span asp-validation-for="GroupId" class="text-danger"></span>
+            </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">الغاء</button>
+        <button type="submit" class="btn btn-primary">حفظ التغيرات </button>
+    </div>
+        </form>
+   
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

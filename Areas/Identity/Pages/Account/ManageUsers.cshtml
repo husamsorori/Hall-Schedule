@@ -1,0 +1,72 @@
+﻿@page
+@model Hall_Schedule.Areas.Identity.Pages.Account.ManageUsersModel
+@{
+    ViewData["Title"] = "إدارة المستخدمين";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="table-responsive" style="height: 500px; overflow-y: auto;">
+    <table class="table table-striped">
+        <thead class="thead-dark" style="position: sticky; top: 0; z-index: 1; background-color: #343a40; color: white;">
+            <tr>
+                <th>البريد الإلكتروني</th>
+                <th>الأدوار</th>
+                <th>
+                    <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-success">إضافة مستخدم جديد</a>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model.Users)
+            {
+                <tr>
+                    <td>@user.Email</td>
+                    <td>@string.Join(", ", user.Roles)</td>
+                    <td>
+                        <a asp-area="Identity" asp-page="/Account/EditUser" asp-route-id="@user.Id" class="btn btn-primary">تعديل</a>
+                        <form method="post" asp-page-handler="Delete" asp-route-id="@user.Id" class="d-inline">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('هل أنت متأكد من حذف هذا المستخدم؟')">حذف</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+@* @page
+@model Hall_Schedule.Areas.Identity.Pages.Account.ManageUsersModel
+@{
+    ViewData["Title"] = "إدارة المستخدمين";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<table class="table table-striped">
+    <thead class="thead-dark">
+        <tr>
+            <th>البريد الإلكتروني</th>
+            <th>الأدوار</th>
+            <th><a asp-area="Identity" asp-page="/Account/Register" class="btn btn-success">إضافة مستخدم جديد</a></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model.Users)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@string.Join(", ", user.Roles)</td>
+                <td>
+                    <a asp-area="Identity" asp-page="/Account/EditUser" asp-route-id="@user.Id" class="btn btn-primary">تعديل</a>
+                    <form method="post" asp-page-handler="Delete" asp-route-id="@user.Id" class="d-inline">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('هل أنت متأكد من حذف هذا المستخدم؟')">حذف</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+ *@

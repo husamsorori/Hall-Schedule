@@ -1,0 +1,229 @@
+﻿@* @model IEnumerable<hall_schuiling.Models.Facility_info>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>واجهة التسجيل</title>
+    <style>
+       
+
+        .container11 {
+            display: flex; /* استخدام flexbox لتنظيم العناصر */
+            align-items: stretch; /* جعل العناصر تتساوى في الارتفاع */
+            direction: rtl; /* جعل اتجاه النص من اليمين إلى اليسار */
+        }
+
+        .form-container1 {
+            padding: 50px;
+            background-color: white; /* لون خلفية مربع النموذج */
+            border: 1px solid #ddd; /* حدود المربع */
+            border-radius: 8px; /* زوايا دائرية */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* ظل للمربع */
+            width: 360px; /* عرض مربع النموذج */
+            height: 400px; /* ارتفاع مربع النموذج */
+            margin-left: 200px; /* مسافة بين مربع النموذج والشعار */
+            display: flex; /* استخدام flexbox لتوزيع العناصر */
+            flex-direction: column; /* تنظيم العناصر عمودياً */
+            justify-content: center; /* محاذاة العناصر في المنتصف عمودياً */
+            /* justify-content: space-between; */
+        }
+
+        .logo1 {
+            padding: 20px;
+            background-color: #ffffff; /* لون خلفية الشعار */
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 300px; /* عرض قسم الشعار */
+            height: 400px; /* ارتفاع قسم الشعار */
+        }
+
+        .logo1 img {
+            max-width: 200%; /* تقليل حجم الشعار */
+            height: auto;
+        }
+
+        .input-group1 {
+            display: flex; /* استخدام flexbox لتوزيع العناصر */
+            align-items: center; /* محاذاة العناصر عمودياً */
+            margin-bottom: 60px; /* مسافة بين الحقول */
+            font-size: 20px;
+        }
+
+        label {
+            margin-left: 10px; /* مسافة بين النص والحقل */
+            color: #080808; /* لون التسمية */
+            flex: 1; /* جعل التسمية تأخذ عرض مناسب */
+            text-align: right; /* محاذاة النص إلى اليمين */
+        }
+
+        .input-line {
+            border: none;
+            border-bottom: 2px solid #5709B2; /* خط أسفل الحقل */
+            outline: none; /* إزالة الإطار الافتراضي */
+            width: 70%; /* عرض الحقل */
+            padding: 10px 0; /* إضافة مسافة حول النص */
+            font-size: 16px; /* حجم الخط */
+            text-align: right; /* محاذاة النص داخل الحقل إلى اليمين */
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px; /* تقليل حجم الزر */
+            background-color: #5709B2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 50%; /* عرض الزر بشكل أصغر */
+            font-size: 20px; /* تقليل حجم الخط */
+            margin-top: 20px; /* مسافة بين الزر والعناصر الأخرى */
+            margin-right: 60px; /* لتحريكه لليسار أو اليمي*/
+        }
+
+            button:hover {
+                background-color: #5709B2;
+            }
+
+        .upload-icon1 {
+            font-size: 40px; /* حجم الأيقونة */
+            margin-bottom: 10px;
+            margin-left: 120px;
+        }
+    </style>
+</head>
+
+<body class="body1">
+<div class="container11">
+    @foreach (var item in Model)
+    {
+
+            
+     <div class="form-container1">
+       
+        <div class="input-group1">
+            <label for="name">اسم المنشأة</label>
+            @Html.DisplayFor(modelItem => item.Name)
+        </div>
+        <div class="input-group1">
+            <label for="image">عنوان المنشأة</label>
+                @Html.DisplayFor(modelItem => item.Addre)
+           <div class="upload-icon">📁</div> 
+        </div>
+            <div class="input-group1">
+                <label for="image">شعار المنشأة</label>
+                @Html.DisplayFor(modelItem => item.Logo)
+                <div class="upload-icon">📁</div> 
+            </div>
+
+    </div>
+     <div class="logo1">
+        <!-- <div class="logo" style="margin-right: 20px;"> إضافة مسافة بين المربع والصورة -->
+        <img class="" src="/images/22.png" alt="Logo"> <!-- تأكد من تغيير مسار الشعار -->
+
+    </div>  
+    }
+</div>
+</body>
+</html> *@
+
+
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <link rel="stylesheet" href="table.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>واجهة جدولة القاعات</title>
+    <style>
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url('/images/c.png');
+            background-size: cover; /* يجعل الصورة تغطي كامل الشاشة */
+            background-position: center; /* يركز الصورة في الوسط */
+        }
+
+
+
+        .logo {
+            flex: 4;
+            padding: 20px;
+            text-align: center;
+        }
+
+
+
+        .content {
+            flex: 5;
+            padding: 20px;
+            display: contents;
+            justify-content: flex-end; /* يوجه المحتوى إلى اليمين */
+        }
+
+
+        .clock {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 50px 0;
+        }
+
+
+        .button {
+            background-color: #6c63ff;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 22px;
+            transition: background-color 0.3s ease;
+            margin-right: 500px; /* يدفع الزر إلى اليمين */
+            margin-top: 600px; /* يحدد المسافة من الأعلى */
+        }
+
+            .button:hover {
+                background-color: #5a54e0;
+            }
+
+    </style>
+</head>
+<body>
+
+    <div class="logo">
+        <img src="~/images/b.png" width="180%" alt="Logo">
+
+
+    </div>
+    </div> 
+    <a class="button" asp-area="Identity" asp-page="/Account/ManageUsers"> دخول </a>
+  @*   <button class="button">دخول</button> *@
+    </div>
+    <div class="content">
+        <div class="clock">
+            <img src="~/images/a.png" width="110%" alt="Clock">
+
+        </div>
+</body>
+</html>

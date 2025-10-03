@@ -1,0 +1,197 @@
+﻿@model IEnumerable<hall_schuiling.Models.Student>
+
+@{
+    ViewData["Title"] = "Student";
+    Layout = "_Layout";
+}
+
+<style>
+    #importForm {
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        opacity: 0;
+        transform: translateY(-10px);
+        display: none; 
+    }
+
+        #importForm.show {
+            opacity: 1;
+            transform: translateY(0);
+            display: flex;
+        }
+</style>
+
+<h1>الطلاب</h1>
+<div class="table-container">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+
+    <!-- زر الاستيراد -->
+  
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#importModal">
+        استيراد الطلاب من Excel
+    </button>
+
+  
+    <div class="modal fade" id="importModal" tabindex="-1" aria-labelledby="importModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+              
+                <div class="modal-header position-relative">
+                    <h5 class="modal-title" id="importModalLabel">استيراد من Excel</h5>
+                    <button type="button" class="btn-close position-absolute top-0 start-0 m-2" data-bs-dismiss="modal" aria-label="Close" style="filter: invert(15%) sepia(100%) saturate(5000%) hue-rotate(0deg);"></button>
+                </div>
+
+               
+                <div class="modal-body">
+                    <form asp-action="ImportFromExcel" method="post" enctype="multipart/form-data" class="d-flex flex-column gap-3">
+                      
+                        <div>
+                            <label for="groupId" class="form-label">اختر المجموعة:</label>
+                            <select name="groupId" class="form-control" id="groupId" required>
+                                @foreach (var group in ViewBag.Groups)
+                                {
+                                    <option value="@group.Id">@group.Name</option>
+                                }
+                            </select>
+                            <small class="text-muted">الرجاء اختيار المجموعة المناسبة</small>
+                        </div>
+
+                      
+                        <div>
+                            <label for="file" class="form-label">اختر ملف Excel:</label>
+                            <input type="file" name="file" accept=".xlsx,.xls" class="form-control" id="file" required />
+                            <small class="text-muted">الرجاء اختيار ملف Excel بعد تحديد المجموعة.</small>
+                        </div>
+
+                        <!-- زر الإرسال -->
+                        <button type="submit" class="btn btn-success w-100">
+                            إرسال
+                        </button>
+                    </form>
+                </div>
+
+                <!-- زر الإغلاق -->
+              @*   <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                </div> *@
+            </div>
+        </div>
+    </div>
+
+    <button onclick="showFormDialog('Students')" class="btn">إضافة</button>
+   
+
+   @*  <form asp-action="ImportFromExcel" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".xlsx,.xls" />
+
+        <!-- حقل اختيار المجموعة -->
+        <select name="groupId" class="form-control">
+            @foreach (var group in ViewBag.Groups)
+            {
+                <option value="@group.Id">@group.Name</option>
+            }
+        </select>
+
+        <button type="submit" class="btn">استيراد من Excel</button>
+    </form> *@
+  
+
+    @if (TempData["ImportMessage"] != null)
+    {
+        <p class="text-success" style="margin-top: 10px;">@TempData["ImportMessage"]</p>
+    }
+   
+
+    <table>
+        <thead class="fixed-header">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+                <th>
+                    الايميل
+                </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AcademicNumber)
+            </th>
+            <th>
+               رقم الواتس اب
+            </th>
+                <th>
+                 المستوى
+                </th>
+                <th>
+                   التخصص
+                </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Account)
+            </th>
+            <th>
+               المجموعة
+            </th>
+            <th>
+العمليات
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                        @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AcademicNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.WhatsappNumber)
+            </td>
+            <td>
+                        @Html.DisplayFor(modelItem => item.Level)
+            </td>
+            <td>
+                        @Html.DisplayFor(modelItem => item.Spesio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Account)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Group.Name)
+            </td>
+                <td>
+                        <a class="btn btn-primary" onclick="showFormDialog('Students',@item.Id)">تعديل</a> |
+
+                    @* <a class="btn btn-primary" onclick="showEditDialog('@item.Id')">تعديل</a> | *@
+                        <a class="btn btn-primary" onclick="showDeleteDialog('@item.Id')">حذف</a>
+                    </td>
+        </tr>
+}
+    </tbody>
+</table>
+</div>
+ @Html.Partial("~/Views/Service/show.cshtml")
+
+<!-- JavaScript لإظهار/إخفاء النموذج -->
+<script>
+    function toggleForm() {
+        const form = document.getElementById("importForm");
+        form.classList.toggle("show"); 
+    }
+</script>
+<script>
+             function showDeleteDialog(id) {
+        $.ajax({
+            url: '/Students/Delete/' + id,  // قم بتمرير المعرف (ID) الخاص بالقاعة التي تريد تعديلها
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script>

@@ -1,0 +1,167 @@
+﻿
+  @model IEnumerable<Hall_Schedule.Models.CourseScheduleViewModel>
+
+@{
+    // استخراج الأيام المتوفرة من البيانات
+    var daysOfWeek = Model
+        .SelectMany(m => m.Teachers)
+        .SelectMany(t => t.Times)
+        .Select(time => time.Split(" - ")[0]) // استخراج اليوم من الوقت
+        .Distinct()
+        .ToList();
+
+    // استخراج الأوقات المتوفرة من البيانات
+    var timeSlots = Model
+        .SelectMany(m => m.Teachers)
+        .SelectMany(t => t.Times)
+        .Select(time => time.Split(" - ")[1]) // استخراج الوقت من اليوم
+        .Distinct()
+        .ToList();
+}
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">
+        <h4>@ViewBag.ErrorMessage</h4>
+        <p>@ViewBag.ErrorDetails</p>
+        <pre>@ViewBag.StackTrace</pre>
+    </div>
+}
+
+<table class="table table-bordered text-center" id="scheduleTable">
+    <thead class="table-dark">
+        <tr>
+            <th>اليوم</th> <!-- العمود الأول للأيام -->
+            @foreach (var time in timeSlots)
+            {
+                <th>@time</th> <!-- عرض الأوقات في الترويسة -->
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var day in daysOfWeek)
+        {
+            <tr>
+                <td class="fw-bold">@day</td> <!-- عرض اليوم في العمود الأول -->
+                @foreach (var time in timeSlots)
+                {
+                    // العثور على المحاضرة المطابقة لليوم والوقت
+                    var lecture = Model
+                        .Where(l => l.Teachers.Any(t => t.Times.Contains(day + " - " + time)))
+                        .FirstOrDefault();
+
+                    if (lecture != null)
+                    {
+                        // عرض المحاضرة في الخلية المناسبة
+                        <td>
+                            <strong>@lecture.CourseName</strong><br />
+                            د. @lecture.Teachers.FirstOrDefault(t => t.Times.Contains(day + " - " + time))?.TeacherName <br />
+                            @lecture.Halls.FirstOrDefault(h => h.Times.Contains(day + " - " + time))?.HallName <br />
+                            عدد الساعات: @lecture.CourseHours
+                        </td>
+                    }
+                    else
+                    {
+                        <td>-</td> <!-- عرض فارغ إذا لم تكن هناك محاضرة في هذا الوقت -->
+                    }
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+<button id="downloadPdf" class="btn btn-primary">تصدير إلى PDF</button>
+ 
+ @* @model IEnumerable<CourseScheduleViewModel>
+ *@
+@* @{
+    // استخراج الأيام المتوفرة من البيانات
+    var daysOfWeek = Model
+        .SelectMany(m => m.Teachers)
+        .SelectMany(t => t.Times)
+        .Select(time => time.Split(" - ")[0]) // استخراج اليوم من الوقت
+        .Distinct()
+        .ToList();
+
+    // استخراج الأوقات المتوفرة من البيانات
+    var timeSlots = Model
+        .SelectMany(m => m.Teachers)
+        .SelectMany(t => t.Times)
+        .Select(time => time.Split(" - ")[1]) // استخراج الوقت من اليوم
+        .Distinct()
+        .ToList();
+}
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">
+        <h4>@ViewBag.ErrorMessage</h4>
+        <p>@ViewBag.ErrorDetails</p>
+        <pre>@ViewBag.StackTrace</pre>
+    </div>
+}
+
+<table class="table table-bordered text-center" id="scheduleTable">
+    <thead class="table-dark">
+        <tr>
+            <th>اليوم</th> <!-- العمود الأول للأيام -->
+            @foreach (var time in timeSlots)
+            {
+                <th>@time</th> <!-- عرض الأوقات في الترويسة -->
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var day in daysOfWeek)
+        {
+            <tr>
+                <td class="fw-bold">@day</td> <!-- عرض اليوم في العمود الأول -->
+                @foreach (var time in timeSlots)
+                {
+                    // العثور على المحاضرة المطابقة لليوم والوقت
+                    var lecture = Model
+                    .Where(l => l.Teachers.Any(t => t.Times.Contains(day + " - " + time)))
+                    .FirstOrDefault();
+
+                    if (lecture != null)
+                    {
+                        // عرض المحاضرة في الخلية المناسبة
+                        <td>
+                            <strong>@lecture.CourseName</strong><br />
+                            د. @lecture.Teachers.FirstOrDefault(t => t.Times.Contains(day + " - " + time))?.TeacherName <br />
+                            @lecture.Halls.FirstOrDefault(h => h.Times.Contains(day + " - " + time))?.HallName
+                        </td>
+                    }
+                    else
+                    {
+                        <td>-</td> <!-- عرض فارغ إذا لم تكن هناك محاضرة في هذا الوقت -->
+                    }
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+<button id="downloadPdf" class="btn btn-primary">تصدير إلى PDF</button>
+ *@
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            document.getElementById('downloadPdf').addEventListener('click', function() {
+                const element = document.getElementById('scheduleTable');
+
+                // إعدادات html2pdf
+                const opt = {
+                    margin:       1,
+                    filename:     'جدول المحاضرات.pdf',
+                    image:        { type: 'jpeg', quality: 0.98 },
+                    html2canvas:  { scale: 4 },
+                    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'landscape' }
+                };
+
+                // تحويل الجدول إلى PDF
+                html2pdf().from(element).set(opt).save();
+            });
+        });
+    </script>
+}

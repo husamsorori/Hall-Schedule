@@ -1,0 +1,105 @@
+﻿
+body {
+    direction: rtl;
+    text-align: right;
+}
+
+h1 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+h4 {
+    font-size: 1.5rem;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.row {
+    margin-top: 20px;
+}
+
+.form-group {
+    display: flex; /* استخدام Flexbox */
+    align-items: center; /* محاذاة النص والحقول عموديًا */
+    margin-bottom: 15px;
+}
+
+    .form-group label {
+        width: 150px; /* عرض ثابت لعنصر التسمية */
+        margin-right: 10px;
+        font-weight: bold;
+        color: #333;
+    }
+
+.form-control {
+    flex: 1; /* جعل الحقل يتمدد ليملأ المساحة المتبقية */
+    padding: 10px;
+    border: 1px solid #800080; /* لون الإطار بنفسجي */
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+    .form-control:focus {
+        border-color: #800080; /* نفس لون الإطار */
+        box-shadow: 0 0 5px rgba(128, 0, 128, 0.5);
+        outline: none;
+    }
+
+.btn-primary {
+    background-color: #800080; /* لون بنفسجي */
+    border-color: #800080; /* لون بنفسجي */
+    color: #fff;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+    .btn-primary:hover {
+        background-color: #5a005a; /* بنفسجي داكن عند التمرير */
+        border-color: #4a004a;
+    }
+
+.btn-secondary {
+    background-color: #800080; /* لون بنفسجي */
+    border-color: #800080;
+    color: #fff;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+    .btn-secondary:hover {
+        background-color: #5a005a; /* بنفسجي داكن عند التمرير */
+        border-color: #4a004a;
+    }
+
+.text-danger {
+    color: #dc3545;
+    font-size: 0.875rem;
+}
+
+.buttons {
+    margin-top: 20px;
+    text-align: left; /* محاذاة الأزرار إلى اليسار */
+}
+
+    .buttons .btn {
+        margin-left: 10px; /* إضافة مسافة بين الأزرار إذا كان هناك أكثر من زر */
+    }
+
+    .buttons .ppp {
+        background-color: #fff;
+        border-color: #4a004a;
+        margin-left: 10px;
+        color: black;
+        padding: 10px 20px;
+        font-size: 1rem;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+

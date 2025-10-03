@@ -1,0 +1,497 @@
+﻿
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>واجهة القاعات</title>
+    <script type="importmap"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.js"></script>
+
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.plugin.autotable.js"></script>
+    
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+
+
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/layout.css" />
+
+    <style>
+     
+
+         .container {
+            width: 60%;
+            margin: 50px auto;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        } 
+        /* تثبيت القائمة الجانبية في الجانب الأيمن */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #f8f8f8;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 210px;
+            background-color: #a17de0;
+            color: white;
+            height: 100vh; /* تأخذ ارتفاع الشاشة بالكامل */
+            position: fixed; /* تثبيت القائمة */
+            top: 0;
+            right: 0;
+            padding: 20px 0;
+            border-radius: 10px 0 0 10px;
+            overflow-y: auto; /* إضافة شريط التمرير إذا لزم الأمر */
+            z-index: 1000; /* التأكد من أن القائمة تظهر فوق المحتوى */
+        }
+        /* تثبيت المحتوى الرئيسي */
+        .main {
+            margin-right: 15%; /* مساحة للقائمة الجانبية */
+            padding: 20px;
+            position: fixed; /* تثبيت المحتوى الرئيسي */
+            top: 17%;
+            left: 2%;
+            right: 10%; /* تأخذ المساحة المتبقية */
+            bottom: 0;
+            overflow: hidden; /* منع التمرير في .main */
+        }
+
+
+
+        /* تنسيق الجدول */
+        .table-container {
+            margin: 20px auto;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            overflow-x: auto; /* جعل الجدول قابل للتمرير أفقيًا */
+            height: calc(100vh - 100px); /* ارتفاع ثابت للجدول */
+            overflow-y: auto; /* تمكين التمرير العمودي للصفوف */
+            scrollbar-width: none; /* لإخفاء الشريط في Firefox*/
+            -ms-overflow-style: none; /* لإخفاء الشريط في Internet Explorer و Edge القديم */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #a17de0;
+            color: white;
+        }
+
+        .fixed-header th {
+            position: sticky;
+            top: 0;
+            background-color: #a17de0;
+            z-index: 1;
+        }
+
+        .main h1 {
+            text-align: center;
+            color: #555;
+        }
+
+        .sidebar {
+            width: 210px;
+            margin-top: 180px;
+            background-color: #a17de0;
+            color: white;
+            height: calc(100vh - 10px);
+            position: fixed;
+            top: 10px;
+            right: 0;
+            padding: 20px 0;
+            border-radius: 10px 0 0 10px;
+            height: 100vh;
+            max-height: 100vh; /* يمنع القائمة من التمدد بشكل غير متوقع */
+        }
+
+        header {
+            background-color: #ffffff;
+            ;
+            padding: 10px;
+            text-align: center;
+            font-size: 20px;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+        }
+
+
+            header nav {
+                flex-grow: 1;
+                text-align: right;
+                height: 20px;
+                margin-right: 160px;
+                position: fixed;
+            }
+
+                header nav a {
+                    text-decoration: none;
+                    color: #333;
+                    font-weight: bold;
+                    margin: 20px;
+                }
+
+                    header nav a:hover {
+                        background-color: #815dc0;
+                        border-radius: 10px;
+                        height: 30px;
+                    }
+
+        nav a.active {
+            font-weight: bold; /* تمييز الرابط النشط */
+            color: #007bff; /* تغيير لون الرابط النشط */
+        }
+
+        
+
+            /* إخفاء شريط التمرير */
+
+            .sidebar div {
+                display: none; /* إخفاء القوائم افتراضيًا */
+                transition: opacity 0.3s ease;
+                /*  overflow-y: auto; /* إضافة شريط التمرير العمودي */ 
+            }
+
+            .sidebar a {
+                display: block;
+                padding: 10px;
+                color: rgb(253, 253, 253);
+                text-decoration: none;
+                text-align: center;
+                margin-bottom: 10px;
+            }
+
+                .sidebar a.active, .sidebar a:hover {
+                    background-color: #ffffff;
+                    border-radius: 5px;
+                    color: #6e48b4;
+                }
+
+      
+
+
+      
+
+
+
+
+        
+
+        .btn {
+            background-color: #815dc0;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+            .btn:hover {
+                background-color: #6e48b4;
+            }
+
+        .action-cell {
+            font-size: 20px;
+            color: #815dc0;
+            cursor: pointer;
+        }
+
+            .action-cell:hover {
+                color: #6e48b4;
+            }
+
+        
+
+
+
+
+
+        .highlight-row:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .logo img {
+            width: 70px;
+            position: fixed;
+            background-color: #ffffff;
+            padding-bottom: 60px;
+            align-items: center;
+        }
+
+        .active {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        #settingsMenu, #tablesMenu {
+            display: none;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+            #settingsMenu.active, #tablesMenu.active {
+                display: block;
+                opacity: 0;
+            }
+
+        .systemSetupMenu {
+            max-height: 200px; /* تحديد ارتفاع القائمة */
+            overflow-y: auto; /* إضافة شريط تمرير رأسي عند الحاجة */
+            /*  scrollbar-width: none; /* لإخفاء الشريط في Firefox */
+            /*  -ms-overflow-style: none;  لإخفاء الشريط في Internet Explorer و Edge القديم */
+        }
+
+        #tablesMenu {
+            display: none;
+            overflow-y: auto;
+            max-height: 300px;
+            border: 0px solid #ccc;
+            /*  scrollbar-width: none; /* لإخفاء الشريط في Firefox
+                     -ms-overflow-style: none; /* لإخفاء الشريط في Internet Explorer و Edge القديم */
+        }
+
+       
+
+        /* تثبيت العنوان العلوي أثناء التمرير */
+        .fixed-title {
+            max-height: 100px; /* تحديد ارتفاع القائمة */
+
+
+            display: block;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        /* تنسيق الرابط الرئيسي */
+
+
+        /* تنسيق القائمة المنسدلة */
+        .dropdown-menu {
+            display: none; /* إخفاء القائمة بشكل افتراضي */
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 80px; /* تقليل العرض أكثر */
+            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1); /* تصغير الظل أكثر */
+            z-index: 1;
+            border-radius: 3px; /* تقليل نصف قطر الزوايا */
+            padding: 2px 0; /* تقليل الحشو الداخلي أكثر */
+            top: 100%; /* لجعل القائمة تظهر مباشرة تحت الرابط */
+            left: 0; /* محاذاة القائمة مع الرابط */
+            margin-top: 1px; /* تقليل المسافة بين الرابط والقائمة أكثر */
+        }
+
+            /* تنسيق عناصر القائمة */
+            .dropdown-menu a {
+                color: #333;
+                padding: 0px; /* تقليل الحشو الداخلي للعناصر أكثر */
+                text-decoration: none;
+                display: block;
+                font-size: 20px; /* تصغير حجم الخط أكثر */
+                white-space: nowrap; /* منع النص من الانتقال لسطر جديد */
+            }
+
+                /* تغيير لون العنصر عند التحويم */
+                .dropdown-menu a:hover {
+                    background-color: #ddd;
+                }
+
+        /* عرض القائمة عند النقر */
+        .show {
+            display: block;
+        }
+    </style>
+
+</head>
+<body>
+   
+    <div class="logo">
+        <img src="/images/22.png" style="height: 200px; width: 210px;">
+    </div>
+
+    <header>
+        <nav>
+            <a id="settingsLink" asp-area="" asp-controller="Tables" asp-action="ViewTable">الرئيسية</a>
+            <a href="#" id="tablesLink">معلومات الجداول</a>
+            <a id="settingsLk" asp-area="" asp-controller="Tables" asp-action="ViewTable">استعراض الجداول</a>
+            <a href="#" id="contactLink">الإعدادات</a>
+            @if (User.IsInRole("سوبر يوزر"))
+            {
+                @* <a href="/Identity/Account/Register">إنشاء حساب</a> *@
+                <a class="material-icons" asp-area="" asp-controller="Facility_info" asp-action="Create">انشاء منشاءة </a>
+                <a class="material-icons"  asp-area="Identity" asp-page="/Account/ManageUsers">إدارة المستخدمين</a>
+            }
+            @if (User.Identity.IsAuthenticated)
+            {
+                <!-- رابط تسجيل الخروج -->
+                <a href="#" onclick="document.getElementById('logoutForm').submit();">تسجيل الخروج</a>
+
+                <!-- نموذج تسجيل الخروج المخفي -->
+                <form id="logoutForm" asp-area="Identity" asp-page="/Account/Logout" method="post" style="display:none;">
+                    @Html.AntiForgeryToken() <!-- إضافة توكن الحماية -->
+                </form>
+            }
+            else
+            {
+                <!-- إذا كان المستخدم غير مسجل دخوله -->
+                <a href="/Identity/Account/Login">تسجيل الدخول</a>
+                
+            }
+            <!-- القائمة المنسدلة للإعدادات -->
+            <div id="settingsDropdown" class="dropdown-menu">
+                <a asp-area="" asp-controller="Facility_info" asp-action="Index">معلومات المنشأة</a>
+                <a href="#">الخط</a>
+                <a asp-area="" asp-controller="Colleges" asp-action="Index">اللون</a>
+                <a asp-area="" asp-controller="Departments" asp-action="Index">اللغة</a>
+            </div>
+        </nav>
+
+    </header>
+
+    <div class="sidebar">
+        @*             <a href="#" id="setupLink" style="font-size:100%;color:red; font-size: 20px; background-color:aliceblue">تهيئة النظام</a>
+ *@
+        <a href="#" id="setupLink" style="font-size:100%;color:red; font-size: 20px; background-color:aliceblue">تهيئة النظام</a>
+
+        <div id="systemSetupMenu" class="systemSetupMenu" style="display: none; overflow-y: auto;">
+            <a class="material-icons" asp-area="" asp-controller="Buildings" asp-action="Index">المباني</a>
+            <a class="material-icons" asp-area="" asp-controller="Colleges" asp-action="Index">الكليات</a>
+            <a class="material-icons" asp-area="" asp-controller="Departments" asp-action="Index">الأقسام</a>
+            <a class="material-icons" asp-area="" asp-controller="Specializations" asp-action="Index">التخصصات</a><br>
+        </div>
+        <!-- قسم الرئيسية -->
+        <div id="settingsMenu">
+
+            <a class="material-icons" asp-area="" asp-controller="Tables" asp-action="Create">انشاء جدول نضري</a>
+            <a class="material-icons" asp-area="" asp-controller="Table_work" asp-action="Index">انشاء جدول عملي</a>
+
+            <a class="material-icons" asp-area="" asp-controller="Reservations" asp-action="Index">المحاضرات التعويضية</a>
+        </div>
+
+        <!-- قسم استعراض الجداول -->
+        <div id="tablesMenu">
+
+            <a href="#" id="toggleMenu" class="fixed-title" style="font-size:100%; color:red; font-size: 20px; background-color:aliceblue">معلومات الجدول</a>
+            <div id="menuContent">
+                <a class="material-icons" asp-area="" asp-controller="Courses" asp-action="Index">المقررات</a>
+                <a class="material-icons" asp-area="" asp-controller="Students" asp-action="Index">الطلاب</a>
+                <a class="material-icons" asp-area="" asp-controller="FacultyMembers" asp-action="Index">اعضاء هيئه تدريس</a>
+                <a class="material-icons" asp-area="" asp-controller="Halls" asp-action="Index">القاعات</a>
+                <a class="material-icons" asp-area="" asp-controller="Groups" asp-action="Index">المجموعات</a>
+            </div>
+        </div>
+    </div>
+    @* } *@
+    @Html.Partial("~/Views/Service/show.cshtml")
+
+    @await Component.InvokeAsync("FacilityInfo")
+
+
+  
+    <div class="main">
+       
+
+        @RenderBody()
+    </div>
+
+    <!-- تضمين مكتبات jQuery و jQuery Validation -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const settingsLink = document.getElementById('settingsLink');
+            const tablesLink = document.getElementById('tablesLink');
+            const contactLink = document.getElementById('contactLink');
+            const settingsMenu = document.getElementById('settingsMenu');
+            const tablesMenu = document.getElementById('tablesMenu');
+            const settingsDropdown = document.getElementById('settingsDropdown');
+
+            // إظهار/إخفاء القائمة الجانبية عند النقر على الروابط الرئيسية
+            settingsLink.addEventListener('click', function (event) {
+                event.preventDefault();
+                settingsMenu.style.display = 'block';
+                tablesMenu.style.display = 'none';
+            });
+
+            tablesLink.addEventListener('click', function (event) {
+                event.preventDefault();
+                settingsMenu.style.display = 'none';
+                tablesMenu.style.display = 'block';
+            });
+
+            // إظهار/إخفاء القائمة المنسدلة للإعدادات
+            contactLink.addEventListener('click', function (event) {
+                event.preventDefault();
+                settingsDropdown.style.display = settingsDropdown.style.display === 'block' ? 'none' : 'block';
+            });
+
+            // إخفاء القائمة المنسدلة عند النقر خارجها
+            document.addEventListener('click', function (event) {
+                if (!contactLink.contains(event.target) && !settingsDropdown.contains(event.target)) {
+                    settingsDropdown.style.display = 'none';
+                }
+            });
+
+            // تهيئة النظام
+            const setupLink = document.getElementById('setupLink');
+            const systemSetupMenu = document.getElementById('systemSetupMenu');
+
+            setupLink.addEventListener('click', function (event) {
+                event.preventDefault();
+                systemSetupMenu.style.display = systemSetupMenu.style.display === 'none' ? 'block' : 'none';
+            });
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $("#toggleMenu").click(function () {
+                $("#menuContent").slideToggle(); // التبديل بين الإخفاء والإظهار مع تأثير انزلاقي
+            });
+        });
+    </script>
+
+    <script src="~/js/modalFormHandler.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+
+</html>
+

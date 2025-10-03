@@ -1,0 +1,213 @@
+﻿
+
+
+ @model hall_schuiling.Models.HallTime
+
+@{
+    ViewData["Title"] = "Create";
+
+    Layout = null;
+}
+
+
+<h1>اختيار الأيام والأوقات</h1>
+
+@* <!-- زر لتبديل الجداول -->
+<button id="toggleTable" class="btn btn-secondary" onclick="toggleTables()">تبديل الجدول</button>
+<a href="@Url.Action("Create2", "FacultyMembersTimes")" class="btn btn-secondary">التبديل إلى الجدول الثاني</a>
+<button onclick="showCreatDialog()" class="btn">إضافة</button> *@
+
+<!-- الجدول الأول -->
+<div id="table1">
+    <form id="formModal" onsubmit="submitForm('HallTimes', @Model?.Id); return false;" class="editform">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <table id="time-table">
+            <thead>
+                <tr>
+                    <th class="th1">الأوقات</th>
+                    <th class="th1">8:00-11:00</th>
+                    <th class="th1">11:00-2:00</th>
+                    <th class="th1">2:00-5:00</th>
+                    <th class="th1">10:00-1:00</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-day="السبت">
+                    <th class="th1">السبت</th>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="السبت-8:00-11:00"></td>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="السبت-11:00-2:00"></td>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="السبت-2:00-5:00"></td>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="السبت-10:00-1:00"></td>
+                </tr>
+                <tr data-day="الأحد">
+                    <th class="th1">الأحد</th>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الأحد-8:00-11:00"></td>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الأحد-11:00-2:00"></td>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الأحد-2:00-5:00"></td>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الأحد-10:00-1:00"></td>
+                </tr>
+                <tr data-day="الاثنين">
+                    <th class="th1">الاثنين</th>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الاثنين-8:00-11:00"></td>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الاثنين-11:00-2:00"></td>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الاثنين-2:00-5:00"></td>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الاثنين-10:00-1:00"></td>
+                </tr>
+                <tr data-day="الثلاثاء">
+                    <th class="th1">الثلاثاء</th>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الثلاثاء-8:00-11:00"></td>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الثلاثاء-11:00-2:00"></td>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الثلاثاء-2:00-5:00"></td>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الثلاثاء-10:00-1:00"></td>
+                </tr>
+                <tr data-day="الأربعاء">
+                    <th class="th1">الأربعاء</th>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الأربعاء-8:00-11:00"></td>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الأربعاء-11:00-2:00"></td>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الأربعاء-2:00-5:00"></td>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الأربعاء-10:00-1:00"></td>
+                </tr>
+                <tr data-day="الخميس">
+                    <th class="th1">الخميس</th>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الخميس-8:00-11:00"></td>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الخميس-11:00-2:00"></td>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الخميس-2:00-5:00"></td>
+                    <td class="td1"><input type="checkbox" name="timeSlots" value="الخميس-2:00-4:00"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="form-group">
+            <label asp-for="HallId" class="control-label">  القاعة</label>
+            <select asp-for="HallId" class="form-control" asp-items="ViewBag.HallId"></select>
+        </div>
+        <div class="form-group">
+            <input type="submit" value="اضافة" class="btn btn-primary" />
+        </div>
+    </form>
+</div>
+
+<script>
+    function toggleTables() {
+        const table1 = document.getElementById('table1');
+        const table2 = document.getElementById('table2');
+
+        // تبديل العرض بين الجدولين
+        if (table1.style.display === 'none') {
+            table1.style.display = 'block';
+            table2.style.display = 'none';
+        } else {
+            table1.style.display = 'none';
+            table2.style.display = 'block';
+        }
+    }
+</script>
+
+@section Scripts {
+    <script>
+               function saveData() {
+            var selectedTimeSlots = [];
+            var currentTable = document.getElementById('table1').style.display === 'none' ? 'table2' : 'table1';
+            var timeSlotsName = currentTable === 'table1' ? 'timeSlots' : 'timeSlots2';
+
+            $('input[name="' + timeSlotsName + '"]:checked').each(function () {
+                selectedTimeSlots.push($(this).val());
+            });
+
+            var facultyMemberId = $('#HallId').val();
+
+            if (!facultyMemberId) {
+                alert('يرجى اختيار قاعة');
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("Create", "YourController")',
+                type: 'POST',
+                data: {
+                    timeSlots: selectedTimeSlots,
+                    facultyMemberId: facultyMemberId
+                },
+                success: function (response) {
+                    alert('تم الحفظ بنجاح');
+                },
+                error: function (xhr, status, error) {
+                    alert('حدث خطأ أثناء الحفظ');
+                }
+            });
+        }
+    </script>
+}
+
+
+
+<style>
+
+
+    tableTaime {
+        border-collapse: collapse;
+        margin: 0 auto;
+        width: 70%;
+    }
+
+    .th1, .td1 {
+        border: 1px solid #800080;
+        padding: 10px;
+        text-align: center;
+    }
+
+    th {
+        background-color: #f5f5f5;
+        font-size: 14px;
+        color: #800080;
+    }
+
+    td input[type="checkbox"] {
+        transform: scale(1.5);
+    }
+
+    .btn {
+        background-color: #800080;
+        color: white;
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        margin-top: 20px;
+        cursor: pointer;
+    }
+
+        .btn:hover {
+            background-color: #5e005e;
+        }
+
+    .custom-time-container {
+        margin: 20px auto;
+        text-align: center;
+        display: none;
+    }
+
+        .custom-time-container select,
+        .custom-time-container input[type="text"] {
+            padding: 10px;
+            margin: 10px;
+            border: 1px solid #800080;
+            border-radius: 5px;
+        }
+
+        .custom-time-container .add-time-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+            .custom-time-container .add-time-btn:hover {
+                background-color: #0056b3;
+            }
+</style>
+

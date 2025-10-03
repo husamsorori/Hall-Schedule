@@ -1,0 +1,231 @@
+﻿@* @model hall_schuiling.Models.Table_work
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Create</h1>
+
+<h4>Table_work</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Count_student" class="control-label"></label>
+                <input asp-for="Count_student" class="form-control" />
+                <span asp-validation-for="Count_student" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Count_Grop" class="control-label"></label>
+                <input asp-for="Count_Grop" class="form-control" />
+                <span asp-validation-for="Count_Grop" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SelectedHalls" class="control-label"></label>
+                <input asp-for="SelectedHalls" class="form-control" />
+                <span asp-validation-for="SelectedHalls" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SelectedCources" class="control-label"></label>
+                <input asp-for="SelectedCources" class="form-control" />
+                <span asp-validation-for="SelectedCources" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+ *@
+
+@model hall_schuiling.Models.Table_work
+
+@{
+    Layout = null;
+}
+
+<div class="header">
+    <h1>إضافة جدول عمل</h1>
+    <a href="#" class="close-btn" data-bs-dismiss="modal">&times;</a>
+</div>
+<br />
+<form id="formModal" onsubmit="submitForm('Table_work', @Model?.Id); return false;" class="editform">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="Count_student" class="control-label"></label>
+        <input asp-for="Count_student" class="form-control" />
+        <span asp-validation-for="Count_student" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Count_Grop" class="control-label"></label>
+        <input asp-for="Count_Grop" class="form-control" />
+        <span asp-validation-for="Count_Grop" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label">القاعات</label>
+
+        <!-- حقل الإدخال لفتح القائمة -->
+        <div class="dropdown">
+            <input type="text" class="form-control dropdown-toggle" id="hallsInput" placeholder="اضغط لاختيار القاعات" readonly data-bs-toggle="dropdown" style="text-align: right;">
+
+            <!-- حاوية لإضافة حقول الإدخال المخفية -->
+            <div id="hiddenHallsContainer"></div>
+
+            <!-- القائمة المنسدلة -->
+            <ul class="dropdown-menu w-100 custom-dropdown" id="hallsDropdown" style="text-align: right;">
+                @foreach (var hall in ViewData["Halls"] as SelectList)
+                {
+                    <li class="dropdown-item custom-dropdown-item">
+                        <input type="checkbox" class="form-check-input me-2 hall-checkbox" value="@hall.Value"
+                        @if (Model.SelectedHalls != null && Model.SelectedHalls.Contains(int.Parse(hall.Value.ToString())))
+                        {
+                            <text>checked</text>
+                        } />
+                        <label class="form-check-label">@hall.Text</label>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <span asp-validation-for="SelectedHalls" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label">المقررات</label>
+
+        <div class="dropdown">
+            <input type="text" class="form-control dropdown-toggle" id="coursesInput" placeholder="اضغط لاختيار المقررات" readonly data-bs-toggle="dropdown" style="text-align: right;">
+
+            <div id="hiddenCoursesContainer"></div>
+
+            <ul class="dropdown-menu w-100 custom-dropdown" id="coursesDropdown" style="text-align: right;">
+                @foreach (var course in ViewData["Courses"] as SelectList)
+                {
+                    <li class="dropdown-item custom-dropdown-item">
+                        <input type="checkbox" class="form-check-input me-2 course-checkbox" value="@course.Value"
+                        @if (Model.SelectedCources != null && Model.SelectedCources.Contains(int.Parse(course.Value.ToString())))
+                        {
+                            <text>checked</text>
+                        } />
+                        <label class="form-check-label">@course.Text</label>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <span asp-validation-for="SelectedCources" class="text-danger"></span>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $(".hall-checkbox").on("change", function () {
+                var selectedHalls = [];
+                var selectedNames = [];
+
+                $("#hiddenHallsContainer").empty();
+
+                $(".hall-checkbox:checked").each(function () {
+                    var value = $(this).val();
+                    var text = $(this).next("label").text();
+                    selectedHalls.push(value);
+                    selectedNames.push(text);
+
+                    $("#hiddenHallsContainer").append(
+                        `<input type="hidden" name="SelectedHalls" value="${value}">`
+                    );
+                });
+
+                $("#hallsInput").val(selectedNames.join(", "));
+            });
+
+            $(".course-checkbox").on("change", function () {
+                var selectedCourses = [];
+                var selectedNames = [];
+
+                $("#hiddenCoursesContainer").empty();
+
+                $(".course-checkbox:checked").each(function () {
+                    var value = $(this).val();
+                    var text = $(this).next("label").text();
+                    selectedCourses.push(value);
+                    selectedNames.push(text);
+
+                    $("#hiddenCoursesContainer").append(
+                        `<input type="hidden" name="SelectedCources" value="${value}">`
+                    );
+                });
+
+                $("#coursesInput").val(selectedNames.join(", "));
+            });
+
+            $("form").submit(function (event) {
+                if ($(".hall-checkbox:checked").length === 0 || $(".course-checkbox:checked").length === 0) {
+                    alert("يجب تحديد القاعات والمقررات!");
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">الغاء</button>
+        <button type="submit" class="btn btn-primary">اضافة</button>
+        <button type="button" id="callFunctionBtn" class="btn btn-primary">استدعاء الداله</button>
+    </div>
+</form>
+<script>
+    $(document).ready(function () {
+        // عند الضغط على زر "استدعاء الداله"
+        $("#callFunctionBtn").click(function () {
+            // جلب القيم المحددة من المقررات والقاعات
+            var selectedCourses = [];
+            var selectedHalls = [];
+
+            $(".course-checkbox:checked").each(function () {
+                selectedCourses.push($(this).val());
+            });
+
+            $(".hall-checkbox:checked").each(function () {
+                selectedHalls.push($(this).val());
+            });
+
+            // التأكد من وجود القيم المحددة
+            if (selectedCourses.length === 0 || selectedHalls.length === 0) {
+                alert("يجب تحديد القاعات والمقررات!");
+                return;
+            }
+
+            // إرسال البيانات باستخدام Ajax
+            $.ajax({
+                url: '@Url.Action("CheckAvailability", "اسم_المتحكم")',  // استبدال "اسم_المتحكم" باسم المتحكم الصحيح
+                type: 'POST',
+                data: {
+                    courseId: selectedCourses[0],  // نرسل أول مقرر، يمكن تعديل هذا حسب حاجتك
+                    selectedHalls: selectedHalls   // القاعات المختارة
+                },
+                success: function (response) {
+                    if (response.success) {
+                        alert(response.message);  // رسالة النجاح
+                    } else {
+                        alert(response.message);  // رسالة الخطأ
+                    }
+                },
+                error: function () {
+                    alert("حدث خطأ أثناء استدعاء الدالة.");
+                }
+            });
+        });
+    });
+</script>

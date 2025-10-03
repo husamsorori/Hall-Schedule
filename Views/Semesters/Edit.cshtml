@@ -1,0 +1,32 @@
+﻿@* @model hall_schuiling.Models.Semester
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = null;
+}
+
+
+<div class="header">
+    <h1>تعديل بيانات الترم</h1>
+    <a asp-action="Index" class="close-btn">&times;</a>
+</div>
+<br />
+<form asp-action="Edit" class="editform">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">الغاء</button>
+        <button type="submit" class="btn btn-primary">حفظ التعديلات </button>
+    </div>
+        </form>
+   
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+ *@

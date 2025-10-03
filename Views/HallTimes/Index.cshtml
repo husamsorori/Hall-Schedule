@@ -1,0 +1,101 @@
+﻿@model IEnumerable<hall_schuiling.Models.HallTime>
+
+@{
+    ViewData["Title"] = "Index";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>وقت القاعات</h1>
+
+<div class="table-container">
+    @* <button onclick="showCreatDialog()" class="btn">إضافة</button> *@
+    <button onclick="showFormDialog('HallTimes')" class="btn">تحديد وقت القاعة</button>
+    <table>
+        <thead class="fixed-header">
+            <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Time)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Day)
+            </th>
+            <th>
+                القاعة
+            </th>
+            <th>
+               العمليات
+
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Time)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Day)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Hall.Name)
+            </td>
+                <td>
+                        <a class="btn btn-primary" onclick="showFormDialog('HallTimes',@item.Id)">تعديل</a> |
+
+@*                     <a class="btn btn-primary" onclick="showEditDialog('@item.Id')">تعديل</a> |
+ *@                        <a class="btn btn-primary" onclick="showDeleteDialog('@item.Id')">حذف</a>
+                    </td>
+        </tr>
+}
+    </tbody>
+</table>
+</div>
+
+
+<script>
+    // function showCreatDialog() {
+    //     $.ajax({
+    //         url: '/HallTimes/Create',  // تأكد من أن هذا هو الـ Action الصحيح
+    //         type: 'GET',
+    //         success: function (result) {
+    //             // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+    //             $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+    //             // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+    //             $('#editModal').modal('show');
+    //         }
+    //     });
+    // }
+</script>
+@* <script>
+    function showEditDialog(id) {
+        $.ajax({
+            url: '/HallTimes/Edit/' + id,  // قم بتمرير المعرف (ID) الخاص بالقاعة التي تريد تعديلها
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script> *@
+<script>
+    function showDeleteDialog(id) {
+        $.ajax({
+            url: '/HallTimes/Delete/' + id,  // قم بتمرير المعرف (ID) الخاص بالقاعة التي تريد تعديلها
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script>

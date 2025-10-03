@@ -1,0 +1,137 @@
+﻿
+ @model List<hall_schuiling.Models.ScheduleViewModel>
+
+@{
+    var daysOfWeek = ViewBag.DaysOfWeek as List<string>;
+    var timeSlots = ViewBag.TimeSlots as List<string>;
+}
+
+<table class="table table-bordered text-center " id="scheduleTable">
+    <thead class="table-dark">
+        <tr>
+            <th>اليوم</th> <!-- العمود الأول للأيام -->
+            @foreach (var time in timeSlots)
+            {
+                <th>@time</th> <!-- عرض الأوقات في الترويسة -->
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var day in daysOfWeek)
+        {
+            <tr>
+                <td class="fw-bold">@day</td> <!-- عرض اليوم في العمود الأول -->
+                @foreach (var time in timeSlots)
+                {
+                    var lecture = Model.FirstOrDefault(l => l.Day == day && l.Time == time);
+
+                    if (lecture != null)
+                    {
+                        <td>
+                            <strong>@lecture.CourseName</strong><br />
+                            د. @lecture.FacultyName <br />
+                            @lecture.HallName
+                        </td>
+                    }
+                    else
+                    {
+                        <td>-</td> <!-- عرض فارغ إذا لم تكن هناك محاضرة -->
+                    }
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+<button id="downloadPdf" class="btn btn-primary">تصدير إلى PDF</button>
+
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            document.getElementById('downloadPdf').addEventListener('click', function() {
+                const element = document.getElementById('scheduleTable');
+
+                // إعدادات html2pdf
+                const opt = {
+                    margin:       1,
+                    filename:     'جدول المحاضرات.pdf',
+                    image:        { type: 'jpeg', quality: 0.98 },
+                    html2canvas:  { scale: 4 },
+                    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'landscape' }
+                };
+
+                // تحويل الجدول إلى PDF
+                html2pdf().from(element).set(opt).save();
+            });
+        });
+    </script>
+}
+
+
+
+ @* 
+ @model List<hall_schuiling.Models.ScheduledLecture>
+
+@{
+    ViewData["Title"] = "جدول المحاضرات";
+
+    // تعريف الأيام المتاحة من HallTime
+    var daysOfWeek = Model.Select(l => l.TimeSlot.Day).Distinct().ToList();
+
+    // تعريف الأوقات المتاحة من HallTime
+    var timeSlots = Model.Select(l => l.TimeSlot.Time).Distinct().ToList();
+}
+
+<h2 class="text-center">جدول المحاضرات</h2>
+<a href="@Url.Action("ExportToPdf", "Schedule")" class="btn btn-primary">تصدير إلى PDF</a>
+<a asp-action="Schedule">جدول المحاضرات (افتراضي)</a>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>اليوم</th> <!-- العمود الأول للأيام -->
+                @foreach (var time in timeSlots)
+                {
+                    <th>@time</th> <!-- عرض الأوقات في الترويسة -->
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var day in daysOfWeek)
+            {
+                <tr>
+                    <td class="fw-bold">@day</td> <!-- عرض اليوم في العمود الأول -->
+                    @foreach (var time in timeSlots)
+                    {
+                        var lecture = Model.FirstOrDefault(l => l.TimeSlot.Day == day &&
+                        l.TimeSlot.Time == time);
+
+                        if (lecture != null)
+                        {
+                            <td>
+                                <strong>@lecture.Course.Name</strong><br />
+                                د. @lecture.Professor.Name <br />
+                                @lecture.Room.Name
+                            </td>
+                        }
+                        else
+                        {
+                            <td>-</td> <!-- عرض فارغ إذا لم تكن هناك محاضرة -->
+                        }
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-warning text-center">
+        لا توجد محاضرات مجدولة حالياً.
+    </div>
+}
+ *@

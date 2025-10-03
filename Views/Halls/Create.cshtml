@@ -1,0 +1,149 @@
+﻿@model hall_schuiling.Models.Hall
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = null;  
+  
+}
+
+<style>
+    .form-group .text-danger {
+        display: block !important;
+        margin-top: 5px;
+    }
+</style>
+ 
+        <div class="header">
+            <h1>اضافة قاعة</h1>
+    <a asp-action="Index" class="close-btn">&times;</a>
+        </div>
+<br />
+<form id="formModal" onsubmit="submitForm('Halls', @Model?.Id); return false;" class="editform">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+
+            <!-- حقل "اسم القاعة" -->
+          @*   <div class="form-group">
+                <label for="name">اسم القاعة</label>
+                <select id="name" name="Name" onchange="checkCustomOption('name', 'custom-name')">
+                    <option value="" selected disabled>اختر</option>
+                    <option value="307">307</option>
+                    <option value="309">309</option>
+                    <option value="new">إضافة جديد</option>
+                </select>
+
+                <input type="text" id="custom-name" name="Name" placeholder="أدخل الاسم الجديد" style="display: none;" />
+            </div> *@
+    <div class="form-group">
+        <label asp-for="Name" class="control-label"></label>
+        <input asp-for="Name" class="form-control" />
+
+        <span asp-validation-for="Name" class="text-danger"></span>
+
+     
+    </div>
+    <div class="form-group">
+        <label asp-for="capacity" class="control-label"></label>
+        <input asp-for="capacity" class="form-control" />
+      
+        <span asp-validation-for="capacity" class="text-danger d-block mt-1"></span>
+    
+    </div>
+            <!-- حقل "السعة" -->
+            @* <div class="form-group">
+                <label for="capacity">السعة</label>
+                <select id="capacity" name="Capacity" onchange="checkCustomOption('capacity', 'custom-capacity')">
+                    <option value="" selected disabled>اختر</option>
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="new">إضافة جديد</option>
+                </select>
+
+                <input type="text" id="custom-capacity" name="Capacity" placeholder="أدخل السعة الجديدة" style="display: none;" />
+            </div>
+ *@
+            <!-- باقي الحقول -->
+            <div class="form-group">
+                <label asp-for="Address" class="control-label"></label>
+                <input asp-for="Address" class="form-control" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+    <div class="form-group">
+        <label asp-for="Type" class="control-label">اختر النوع</label>
+        <select asp-for="Type" class="form-control" asp-items="ViewBag.TypeOptions">
+        </select>
+        <span asp-validation-for="Type" class="text-danger"></span>
+    </div>
+         @*    <div class="form-group">
+        <label asp-for="Type" class="control-label"></label>
+        <input asp-for="Type" class="form-control" />
+        <span asp-validation-for="Type" class="text-danger"></span>
+            </div> *@
+
+            <div class="form-group">
+                <label asp-for="BuildingId" class="control-label">المبنى</label>
+                <select asp-for="BuildingId" class="form-control" asp-items="ViewBag.BuildingId"></select>
+            </div>
+
+       @*  <div class="buttons"> *@
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">الغاء</button>
+            <button type="submit" class="btn btn-primary">حفظ التعديلات </button>
+        </div>
+                @* <input type="submit" value="Create" class="btn btn-primary" /> *@
+       @*  <button href="Index" type="button" class="cancel">إلغاء</button>
+        <input type="submit" class="add" value="إضافة قاعة "/> *@
+       @*  <button type="submit" class="accept">موافق</button> *@
+            
+            @* </div> *@
+   
+        </form>
+      
+        <script>
+            // دالة للتحقق من خيار المستخدم وتفعيل حقل إدخال السعة الجديد
+            function checkCustomOption(selectId, inputId) {
+                var select = document.getElementById(selectId);
+                var input = document.getElementById(inputId);
+
+                // إذا اختار المستخدم "إضافة جديد"، نظهر حقل الإدخال
+                if (select.value === 'new') {
+                    input.style.display = 'block';
+                    input.value = ''; // تأكد من أن حقل النص فارغ عندما يختار المستخدم "إضافة جديد"
+                } else {
+                    input.style.display = 'none';
+                    input.value = ''; // إخفاء حقل النص عند اختيار خيار آخر
+                }
+            }
+
+            // عند إضافة النص الجديد (إدخال سعة جديدة)، تعيين القيمة للحقل المنسدلة
+            document.getElementById('custom-capacity').addEventListener('input', function () {
+                var select = document.getElementById('capacity');
+                var input = document.getElementById('custom-capacity');
+
+                // إذا كان هناك قيمة في حقل النص، تعيينها في الحقل المنسدلة
+                if (input.value.trim() !== "") {
+                    select.value = input.value.trim(); // تعيين القيمة المدخلة في حقل النص إلى الحقل المنسدلة
+                }
+            });
+
+            // عند إضافة النص الجديد (إدخال اسم جديد)، تعيين القيمة للحقل المنسدلة
+            document.getElementById('custom-name').addEventListener('input', function () {
+                var select = document.getElementById('name');
+                var input = document.getElementById('custom-name');
+
+                // إذا كان هناك قيمة في حقل النص، تعيينها في الحقل المنسدلة
+                if (input.value.trim() !== "") {
+                    select.value = input.value.trim(); // تعيين القيمة المدخلة في حقل النص إلى الحقل المنسدلة
+                }
+            });
+        </script>
+
+      
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

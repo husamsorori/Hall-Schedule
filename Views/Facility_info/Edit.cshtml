@@ -1,0 +1,152 @@
+﻿@model hall_schuiling.Models.Facility_info
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = null;
+}
+
+<div class="header">
+    <h1>تعديل بيانات المنشأة</h1>
+    <a asp-action="Index" class="close-btn" aria-label="Close">&times;</a>
+</div>
+<br />
+<form id="formModal" onsubmit="submitForm1('Facility_info', @Model.Id); return false;" class="editform" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="form-container">
+        <div class="form-group">
+            <label for="name">اسم المنشأة</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="Addre">عنوان المنشأة</label>
+            <input asp-for="Addre" class="form-control" />
+            <span asp-validation-for="Addre" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="Logo">شعار المنشأة</label>
+            <div class="custom-file">
+                <!-- زر رفع الصورة -->
+                <input type="file" name="Logo" class="custom-file-input d-none" id="cvInput" />
+                <label for="cvInput" class="btn btn-primary">رفع ملف</label>
+                <span id="cvFileName" class="text-muted ms-2">
+                    @if (Model.Logo != null)
+                    {
+                        @Model.Logo
+                    }
+                    else
+                    {
+                         
+                    }
+                </span>
+            </div>
+            <span asp-validation-for="Logo" class="text-danger"></span>
+        </div>
+
+        <div class="text-center">
+            <input type="submit" value="تعديل" class="btn btn-primary" />
+        </div>
+    </div>
+</form>
+
+<script>
+    // تغيير اسم الملف عند اختياره
+    document.getElementById("cvInput").addEventListener("change", function () {
+        var fileName = this.files.length > 0 ? this.files[0].name : "لم يتم اختيار ملف";
+        document.getElementById("cvFileName").textContent = fileName;
+    });
+
+    // إرسال البيانات عبر AJAX
+           function submitForm1(controllerName, id) {
+        var formData = new FormData(document.getElementById("formModal"));
+
+        console.log("بيانات النموذج قبل الإرسال:");
+        for (var pair of formData.entries()) {
+            console.log(pair[0] + ": " + pair[1]);
+        }
+
+        $.ajax({
+            url: '/' + controllerName + '/Edit/' + id,
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+            beforeSend: function () {
+                $("input[type=submit]").prop("disabled", true).val("جاري التعديل...");
+            },
+            success: function (response) {
+                if (response.success) {
+                    alert("تم التعديل بنجاح!");
+
+                    // إغلاق النافذة بعد الحفظ
+                    $('#formModal').closest('.modal').modal('hide');
+
+                    // تحديث الصفحة لإظهار البيانات المحدثة
+                    location.reload();
+                } else {
+                    alert(response.message);
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("خطأ في الاتصال:", xhr.responseText);
+                alert("فشل الاتصال بالخادم: " + error);
+            },
+            complete: function () {
+                $("input[type=submit]").prop("disabled", false).val("تعديل");
+            }
+        });
+    }
+
+</script>
+
+
+
+
+
+@* @model hall_schuiling.Models.Facility_info
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = null;
+}
+
+
+
+<h4>معلومات المنشاة</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Addre" class="control-label"></label>
+                <input asp-for="Addre" class="form-control" />
+                <span asp-validation-for="Addre" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Logo" class="control-label"></label>
+                <input asp-for="Logo" class="form-control" />
+                <span asp-validation-for="Logo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+ *@

@@ -1,0 +1,112 @@
+﻿@model hall_schuiling.Models.Facility_info
+
+
+<div style="
+    background-color: #f0f0f0;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid #ddd;
+    margin-top: 10px;
+    gap: 100px; /* المسافة بين الصورة والاسم */
+ margin-right: 15%; /* إزاحة الديف 10% من اليمين */
+    width: 85%; /* تصغير عرض الديف ليترك 10% من اليمين */
+    height: 10%; /* تصغير عرض الديف ليترك 10% من اليمين */
+">
+    <!-- الاسم على اليسار -->
+    <span style="font-size: 24px; font-family: 'Arial', sans-serif; flex-grow: 1;">
+        @if (Model != null)
+        {
+            @Model.Name
+        }
+        else
+        {
+            @: "اسم المستخدم أو المؤسسة"
+        }
+    </span>
+
+    <!-- الصورة على اليمين مع السهم أو النقاط الثلاث -->
+    <div style="position: relative;">
+        <img src="~/@(Model != null ? Model.Logo : "default-logo.png")" alt="Logo" style="width: 50px; height: 50px; border-radius: 50%;">
+
+        <!-- النقاط الثلاث أو السهم -->
+        <i class="fas fa-ellipsis-v" style="position: absolute; top: 5px; right: 5px; cursor: pointer;margin-right: 45px; margin-top: 10px;" id="optionsBtn"></i>
+
+        <!-- القائمة المنسدلة -->
+        <div id="optionsMenu" style="display: none; position: absolute; top: 60px; right: 0; background: white; border: 1px solid #ddd; box-shadow: 0 2px 5px rgba(0,0,0,0.1); padding: 5px; z-index: 100;">
+            <a class="btn bt-piary" onclick="showFormDialog('Facility_info', @Model.Id)" style="display: block; padding: 5px 10px;">تعديل</a>
+            <a class="btn btn-danger" onclick="showDeleteDialog(@Model.Id)" style="display: block; padding: 5px 10px;">حذف</a>
+        </div>
+    </div>
+
+    <script>
+        // التعامل مع ظهور واختفاء القائمة المنسدلة
+        document.getElementById('optionsBtn').addEventListener('click', function() {
+            var menu = document.getElementById('optionsMenu');
+            // تحقق مما إذا كانت القائمة معروضة بالفعل
+            if (menu.style.display === 'block') {
+                menu.style.display = 'none'; // إخفاء القائمة
+            } else {
+                menu.style.display = 'block'; // إظهار القائمة
+            }
+        });
+
+        // إغلاق القائمة إذا كان هناك نقر في مكان آخر
+        document.addEventListener('click', function(e) {
+            var menu = document.getElementById('optionsMenu');
+            var optionsBtn = document.getElementById('optionsBtn');
+            // إذا تم النقر خارج النقاط الثلاث أو القائمة، إخفاء القائمة
+            if (!optionsBtn.contains(e.target) && !menu.contains(e.target)) {
+                menu.style.display = 'none';
+            }
+        });
+    </script>
+
+<script>
+          function showDeleteDialog(id) {
+        $.ajax({
+            url: '/Facility_info/Delete/' + id,  // قم بتمرير المعرف (ID) الخاص بالقاعة التي تريد تعديلها
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script>
+@* <div style="
+    background-color: #f0f0f0;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid #ddd;
+    margin-top: 10px;
+    gap: 100px; /* المسافة بين الصورة والاسم */
+    margin-right: 15%; /* إزاحة الديف 10% من اليمين */
+    width: 85%; /* تصغير عرض الديف ليترك 10% من اليمين */
+    position: fixed; /* تثبيت الموقع */
+    top: 0; /* تحديد الموقع من الأعلى */
+    left: 0; /* تحديد الموقع من اليسار */
+    z-index: 1000; /* التأكد من أن الديف يظهر فوق المحتوى */
+">
+    <!-- الاسم على اليسار -->
+    <span style="font-size: 24px; font-family: 'Arial', sans-serif; flex-grow: 1;">
+        @if (Model != null)
+        {
+            @Model.Name
+        }
+        else
+        {
+            @: "اسم المستخدم أو المؤسسة"
+        }
+    </span>
+
+    <!-- الصورة على اليمين -->
+    <img src="~/@(Model != null ? Model.Logo : "default-logo.png")" alt="Logo" style="width: 50px; height: 50px; border-radius: 50%;">
+</div>
+ *@

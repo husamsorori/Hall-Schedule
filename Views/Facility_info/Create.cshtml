@@ -1,0 +1,88 @@
+﻿@model hall_schuiling.Models.Facility_info
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="header">
+    <h1>اضافة بيانات المنشاة</h1>
+    <a asp-action="Index" class="close-btn" aria-label="Close">&times;</a>
+</div>
+<br />
+<form id="formModal" onsubmit="submitForm1('Facility_info', @Model?.Id); return false;" class="editform" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="container">
+    <div class="form-container">
+
+            <div class="form-group">
+            <label for="name">اسم المنشأة</label>
+                @* <input asp-for="Name" type="text" id="name" class="input-line" placeholder=""> *@
+                 <input asp-for="Name" class="form-control" /> 
+                <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+            <div class="form-group">
+                <label for="image">عنوان المنشأة</label>
+                <input asp-for="Addre" class="form-control" />
+                <span asp-validation-for="Addre" class="text-danger"></span>
+
+            </div>
+
+
+            <div class="form-group">
+                <label asp-for="Logo" class="control-label">شعار المنشاة</label>
+                <div class="custom-file">
+                    <input type="file" name="Logo" class="custom-file-input" id="cvInput" style="display: none;" />
+                    <label for="cvInput" class="btn btn-primary">رفع ملف</label>
+                    <span id="cvFileName" class="text-muted ms-2">لم يتم اختيار ملف</span>
+                </div>
+                <span asp-validation-for="Logo" class="text-danger"></span>
+            </div>
+
+            <script>
+                document.getElementById("cvInput").addEventListener("change", function() {
+                    var fileName = this.files.length > 0 ? this.files[0].name : "لم يتم اختيار ملف";
+                    document.getElementById("cvFileName").textContent = fileName;
+                });
+            </script>
+
+            <div class="text-center">
+                <input type="submit" value="التالي" class="btn btn-primary" />
+            </div>
+    </div>
+
+</div>
+</form>
+
+<script>
+    function submitForm1(controllerName, id) {
+        var formData = new FormData(document.getElementById("formModal"));
+
+        $.ajax({
+            url: '/' + controllerName + '/Create',
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+            beforeSend: function () {
+                $("input[type=submit]").prop("disabled", true).val("جاري رفع ملف...");
+            },
+               success: function (response) {
+        if (response.success) {
+            window.history.back(); // الرجوع للصفحة السابقة
+        } else {
+            alert(response.message);
+        }
+    },
+            error: function (xhr, status, error) {
+                console.error("خطأ في الاتصال:", xhr.responseText);
+                alert("فشل الاتصال بالخادم: " + error);
+            },
+            complete: function () {
+                $("input[type=submit]").prop("disabled", false).val("إضافة");
+            }
+        });
+    }
+
+</script>

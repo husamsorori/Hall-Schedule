@@ -1,0 +1,138 @@
+﻿@model IEnumerable<hall_schuiling.Models.Table_work>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<p>
+    <button onclick="showFormDialog('Table_work')" class="btn">إضافة</button>
+</p>
+<a asp-controller="Table_work" asp-action="Schedule">جدول المحاضرات (افتراضي)</a>
+
+<table class="table">
+    @if (TempData["msg"] != null)
+    {
+        <p class="text-success" style="margin-top: 10px;">@TempData["msg"]</p>
+    }
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Count_student)</th>
+            <th>@Html.DisplayNameFor(model => model.Count_Grop)</th>
+            <th>@Html.DisplayNameFor(model => model.SelectedHalls)</th>
+            <th>@Html.DisplayNameFor(model => model.SelectedCources)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Count_student)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Count_Grop)
+                </td>
+                <td>
+                    @Html.Raw(string.Join("<br>", item.SelectedHalls))
+                </td>
+                <td>
+                    @Html.Raw(string.Join("<br>", item.SelectedCources))
+                </td>
+
+             
+
+
+
+                <td>
+
+
+                    <a asp-action="Schedule"
+                       asp-route-courseIds="@string.Join(",", item.SelectedCources)"
+                       asp-route-hallIds="@string.Join(",", item.SelectedHalls)" class="btn">
+                        جدول
+                    </a>
+
+
+
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<!-- مودال لإظهار القاعات المتاحة -->
+<div id="availabilityModal" class="modal fade" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">جدول القاعات المتوفرة</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalContent">
+                <!-- سيتم تحميل المحتوى هنا -->
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+
+
+
+    <script>
+        function showAvailabilityDialog(courseId, selectedHalls) {
+            var hallsArray = selectedHalls ? selectedHalls.split(',').map(Number) : [];
+
+            $.ajax({
+                url: '/Table_work/CheckAvailability',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ courseId: courseId, hallId: hallsArray[0] }), // إرسال رقم القاعة والمقرر
+                success: function (result) {
+                    if (result.success) {
+                        // هنا يتم تحميل المحتوى المرسل من السيرفر
+                        $('#modalContent').html(result.message);  // عرض المحتوى داخل الـ modal
+                        $('#availabilityModal').modal('show'); // إظهار الـ Modal
+                    } else {
+                        alert(result.message);  // عرض رسالة في حال وجود خطأ
+                    }
+                },
+                error: function () {
+                    alert("حدث خطأ أثناء استدعاء البيانات.");
+                }
+            });
+        }
+    </script>
+
+
+
+
+
+
+}
+@* 
+
+ <td>
+                    @foreach (var hallName in item.Table_work_Halls
+                   .Select(h => h.Hall?.Name)
+                   .Distinct())
+                    {
+                        <span>@hallName</span>
+                        <br />
+                    }
+                </td>
+                <td>
+                    @foreach (var courseName in item.Table_work_Halls
+                   .Select(c => c.Course?.Name)
+                   .Distinct())
+                    {
+                        <span>@courseName</span>
+                        <br />
+                    }
+                </td>
+*@

@@ -1,0 +1,146 @@
+﻿@page
+@model Hall_Schedule.Views.Shared.Create_TableModel
+@{
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تصميم الجدول</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+        }
+
+        header {
+            background-color: #4c4f92;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        nav {
+            background-color: #eaeaea;
+            display: flex;
+            justify-content: flex-end;
+            padding: 10px;
+        }
+
+        nav a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #4c4f92;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 200px;
+            background-color: #c3c3f3;
+            padding: 15px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: white;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #4c4f92;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .form-container {
+            background-color: white;
+            border: 1px solid #b65cc4;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            color: #4c4f92;
+        }
+
+        .form-container label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+
+        .form-container input, .form-container select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ac4796;
+            border-radius: 5px;
+        }
+
+        .form-container button {
+            background-color: #ac4796;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: left; /* محاذاة الزر لليسار */
+        }
+
+        .form-container button:hover {
+            background-color: #ac4796;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#">الصفحة الرئيسية</a>
+        <a href="#">استعراض الجداول</a>
+        <a href="#">معلومات الجداول</a>
+        <a href="#">تواصل معنا</a>
+    </nav>
+
+    <div class="container">
+        <div class="sidebar">
+            <a href="#">إنشاء جدول</a>
+            <a href="#">المحاضرات التعويضية</a>
+        </div>
+
+        <div class="content">
+            <div class="form-container">
+                <form>
+                    <label for="table-name">اسم الجدول</label>
+                    <input type="text" id="table-name" name="table-name">
+
+                    <label for="academic-year">السنة الدراسية</label>
+                    <input type="text" id="academic-year" name="academic-year">
+
+                    <label for="specialization">مقررات التخصص</label>
+                    <select id="specialization" name="specialization">
+                        <option value="">الدّوام الأسبوعي</option>
+                    </select>
+
+                    <button type="submit">إنشاء</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

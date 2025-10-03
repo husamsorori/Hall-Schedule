@@ -1,0 +1,202 @@
+﻿@model hall_schuiling.Models.Course
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = null;
+}
+
+
+<div class="header">
+    <h1>تعديل بيانات المقرر </h1>
+    <a asp-action="Index" class="close-btn">&times;</a>
+</div>
+<br />
+<form id="formModal" onsubmit="submitForm('Courses', @Model?.Id); return false;" class="editform">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Code" class="control-label"></label>
+                <input asp-for="Code" class="form-control" />
+                <span asp-validation-for="Code" class="text-danger"></span>
+            </div>
+    <div class="form-group">
+        <label asp-for="Color" class="control-label"></label>
+        <input asp-for="Color" class="form-control" type="color" value="@Model.Color ?? " #000000"" />
+        <span asp-validation-for="Color" class="text-danger"></span>
+    </div>
+
+       
+            <div class="form-group">
+                <label asp-for="TheoreticalHours" class="control-label"></label>
+                <input asp-for="TheoreticalHours" class="form-control" />
+                <span asp-validation-for="TheoreticalHours" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PracticalHours" class="control-label"></label>
+                <input asp-for="PracticalHours" class="form-control" />
+                <span asp-validation-for="PracticalHours" class="text-danger"></span>
+            </div>
+    <div class="form-group">
+        <label class="control-label">التخصصات</label>
+
+        <!-- حقل الإدخال لفتح القائمة -->
+        <div class="dropdown">
+            <input type="text" class="form-control dropdown-toggle" id="specializationsInput" placeholder="اضغط لاختيار التخصصات" readonly data-bs-toggle="dropdown" style="text-align: right;">
+
+            <!-- حاوية لإضافة حقول الإدخال المخفية -->
+            <div id="hiddenInputsContainer"></div>
+
+            <!-- القائمة المنسدلة -->
+            <ul class="dropdown-menu w-100 custom-dropdown" id="specializationsDropdown" style="text-align: right;">
+                @foreach (var specialization in ViewData["Specializations"] as SelectList)
+                {
+                    <li class="dropdown-item custom-dropdown-item">
+                        <input type="checkbox" class="form-check-input me-2 specialization-checkbox" value="@specialization.Value"
+                        @if (Model.SelectedSpecializations != null && Model.SelectedSpecializations.Contains(int.Parse(specialization.Value.ToString())))
+                        {
+                            <text>checked</text>
+                        } />
+                        <label class="form-check-label">@specialization.Text</label>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <span asp-validation-for="SelectedSpecializations" class="text-danger"></span>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            function updateSelectedSpecializations() {
+                var selectedSpecializations = [];
+                var selectedNames = [];
+
+                $("#hiddenInputsContainer").empty();
+
+                $(".specialization-checkbox:checked").each(function () {
+                    var value = $(this).val();
+                    var text = $(this).next("label").text();
+                    selectedSpecializations.push(value);
+                    selectedNames.push(text);
+
+                    $("#hiddenInputsContainer").append(
+                        `<input type="hidden" name="SelectedSpecializations" value="${value}">`
+                    );
+                });
+
+                $("#specializationsInput").val(selectedNames.join(", "));
+            }
+
+            $(".specialization-checkbox").on("change", updateSelectedSpecializations);
+
+            // تحديث القيم عند تحميل الصفحة
+            updateSelectedSpecializations();
+
+            $("form").submit(function (event) {
+                if ($(".specialization-checkbox:checked").length === 0) {
+                    // alert("يجب تحديد التخصصات!");
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
+
+
+    <div class="form-group">
+        <label class="control-label">الدكاترة</label>
+
+        <!-- حقل الإدخال لفتح القائمة -->
+        <div class="dropdown">
+            <input type="text" class="form-control dropdown-toggle" id="facultyMemberInput" placeholder="اضغط لاختيار الدكاترة" readonly data-bs-toggle="dropdown" style="text-align: right;">
+
+            <!-- حاوية لإضافة حقول الإدخال المخفية -->
+            <div id="hiddenFacultyInputsContainer"></div>
+
+            <!-- القائمة المنسدلة -->
+            <ul class="dropdown-menu w-100 custom-dropdown" id="facultyMemberDropdown" style="text-align: right;">
+                @foreach (var faculty in ViewData["FacultyMembers"] as SelectList)
+                {
+                    <li class="dropdown-item custom-dropdown-item">
+                        <input type="checkbox" class="form-check-input me-2 faculty-checkbox" value="@faculty.Value"
+                        @if (Model.SelectedFacultyMember != null && Model.SelectedFacultyMember.Contains(int.Parse(faculty.Value.ToString())))
+                        {
+                            <text>checked</text>
+                        } />
+                        <label class="form-check-label">@faculty.Text</label>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <span asp-validation-for="SelectedFacultyMember" class="text-danger"></span>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            function updateSelectedFacultyMembers() {
+                var selectedFacultyMembers = [];
+                var selectedNames = [];
+
+                $("#hiddenFacultyInputsContainer").empty();
+
+                $(".faculty-checkbox:checked").each(function () {
+                    var value = $(this).val();
+                    var text = $(this).next("label").text();
+                    selectedFacultyMembers.push(value);
+                    selectedNames.push(text);
+
+                    $("#hiddenFacultyInputsContainer").append(
+                        `<input type="hidden" name="SelectedFacultyMember" value="${value}">`
+                    );
+                });
+
+                $("#facultyMemberInput").val(selectedNames.join(", "));
+            }
+
+            $(".faculty-checkbox").on("change", updateSelectedFacultyMembers);
+
+            // تحديث القيم عند تحميل الصفحة
+            updateSelectedFacultyMembers();
+
+            $("form").submit(function (event) {
+                if ($(".faculty-checkbox:checked").length === 0) {
+                    alert("يجب تحديد الدكاترة!");
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
+
+
+    @* <div class="form-group">
+        <label for="SelectedSpecializations">التخصصات</label>
+        <select id="SelectedSpecializations" name="SelectedSpecializations" class="form-control" multiple="multiple">
+            @foreach (var specialization in ViewData["Specializations"] as SelectList)
+            {
+                <option value="@specialization.Value">
+                    @* تحقق من إذا كان التخصص موجود في القائمة المحددة 
+                    @if (Model.SelectedSpecializations != null && Model.SelectedSpecializations.Contains(int.Parse(specialization.Value.ToString())))
+                    {
+                        <text>selected</text>
+                    }
+                    @specialization.Text
+                </option>
+            }
+        </select>
+        <span asp-validation-for="SelectedSpecializations" class="text-danger"></span>
+    </div> *@
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">الغاء</button>
+        <button type="submit" class="btn btn-primary">حفظ التعديلات </button>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,257 @@
+﻿@model IEnumerable<Hall_Schedule.Models.CourseScheduleViewModel>
+
+@{
+    // قائمة ثابتة للأيام
+    var daysOfWeek = new List<string> { "السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة" };
+
+    // قائمة ثابتة للأوقات
+    var timeSlots = new List<string>
+    {
+        "8:00-10:00",
+        "10:00-12:00",
+        "12:00-2:00",
+        "2:00-4:00"
+    };
+}
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">
+        <h4>@ViewBag.ErrorMessage</h4>
+    </div>
+}
+
+@if (ViewBag.UnavailableHalls != null)
+{
+    <div class="alert alert-warning">
+        <h4>القاعات التي لم يتم تعين وقتها:</h4>
+        <ul>
+            @foreach (var hall in ViewBag.UnavailableHalls)
+            {
+                <li>@hall.Name</li>
+            }
+        </ul>
+    </div>
+}
+
+@if (Model.Any(m => m.Teachers.All(t => t.Times.Count == 0)))
+{
+    <div class="alert alert-warning mt-4">
+        <h4>المقررات التي ليس لها وقت:</h4>
+        <ul>
+            @foreach (var course in Model.Where(m => m.Teachers.All(t => t.Times.Count == 0)))
+            {
+                <li>@course.CourseName - الدكتور ليس لديه وقت متاح</li>
+            }
+        </ul>
+    </div>
+}
+
+<table class="table table-bordered text-center" id="scheduleTable">
+    <thead class="table-dark">
+        <tr>
+            <th>اليوم</th>
+            @foreach (var time in timeSlots)
+            {
+                <th>@time</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var day in daysOfWeek)
+        {
+            <tr>
+                <td class="fw-bold">@day</td>
+                @foreach (var time in timeSlots)
+                {
+                    var lecture = Model
+                    .Where(l => l.Teachers.Any(t => t.Times.Contains(day + " - " + time)))
+                    .FirstOrDefault();
+
+                    if (lecture != null)
+                    {
+                        <td>
+                            <strong>@lecture.CourseName</strong><br />
+                            د. @lecture.Teachers.FirstOrDefault(t => t.Times.Contains(day + " - " + time))?.TeacherName <br />
+                            @lecture.Halls.FirstOrDefault(h => h.Times.Contains(day + " - " + time))?.HallName <br />
+                            عدد الساعات: @lecture.CourseHours
+                        </td>
+                    }
+                    else
+                    {
+                        <td>-</td>
+                    }
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+<button id="downloadPdf" class="btn btn-primary">تصدير إلى PDF</button>
+<button id="sharePdfOnWhatsApp" class="btn btn-success">مشاركة عبر واتس اب</button>
+ 
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            document.getElementById('downloadPdf').addEventListener('click', function() {
+                const element = document.getElementById('scheduleTable');
+
+                // إعدادات html2pdf
+                const opt = {
+                    margin:       1,
+                    filename:     'جدول المحاضرات.pdf',
+                    image:        { type: 'jpeg', quality: 0.98 },
+                    html2canvas:  { scale: 4 },
+                    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'landscape' }
+                };
+
+                // تحويل الجدول إلى PDF
+                html2pdf().from(element).set(opt).save();
+            });
+        });
+    </script>
+    <script>
+                document.addEventListener("DOMContentLoaded", function () {
+            // استهداف جميع خلايا البيانات والخلايا داخل الترويسة
+            document.querySelectorAll("#scheduleTable tbody td:not(:first-child), #scheduleTable thead th:not(:first-child)").forEach(cell => {
+                cell.addEventListener("click", function () {
+                    this.setAttribute("contenteditable", "true"); // جعل الخلية قابلة للتحرير
+                    this.focus(); // ضبط التركيز داخل الخلية
+                });
+
+                // عند فقدان التركيز يتم تعطيل التحرير
+                cell.addEventListener("blur", function () {
+                    this.removeAttribute("contenteditable"); // إزالة خاصية التحرير
+                });
+
+                // عند الضغط على Enter يتم إنهاء التعديل
+                cell.addEventListener("keypress", function (e) {
+                    if (e.key === "Enter") {
+                        e.preventDefault(); // منع السطر الجديد
+                        this.blur(); // إنهاء التحرير
+                    }
+                });
+            });
+        });
+
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // زر التصدير إلى PDF
+            document.getElementById('downloadPdf').addEventListener('click', function() {
+                const element = document.getElementById('scheduleTable');
+
+                // إعدادات html2pdf
+                const opt = {
+                    margin:       1,
+                    filename:     'جدول المحاضرات.pdf',
+                    image:        { type: 'jpeg', quality: 0.98 },
+                    html2canvas:  { scale: 4 },
+                    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'landscape' }
+                };
+
+                // تحويل الجدول إلى PDF
+                html2pdf().from(element).set(opt).save();
+            });
+
+            // زر مشاركة عبر واتس اب
+            document.getElementById('sharePdfOnWhatsApp').addEventListener('click', function() {
+                const element = document.getElementById('scheduleTable');
+
+                // إعدادات html2pdf
+                const opt = {
+                    margin:       1,
+                    filename:     'جدول المحاضرات.pdf',
+                    image:        { type: 'jpeg', quality: 0.98 },
+                    html2canvas:  { scale: 4 },
+                    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'landscape' }
+                };
+
+                // إنشاء ملف PDF
+                html2pdf().from(element).set(opt).outputPdf('blob').then(function(pdfBlob) {
+                    // تحويل Blob إلى رابط URL
+                    const pdfUrl = URL.createObjectURL(pdfBlob);
+
+                    // إنشاء رابط واتس اب
+                    const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent('جدول المحاضرات:')}&document=${encodeURIComponent(pdfUrl)}`;
+
+                    // فتح الرابط في نافذة جديدة
+                    window.open(whatsappUrl, '_blank');
+                });
+            });
+        });
+    </script>
+
+}
+@*   @model IEnumerable<Hall_Schedule.Models.CourseScheduleViewModel>
+
+@{
+    // استخراج الأيام المتوفرة من البيانات
+    var daysOfWeek = Model
+        .SelectMany(m => m.Teachers)
+        .SelectMany(t => t.Times)
+        .Select(time => time.Split(" - ")[0]) // استخراج اليوم من الوقت
+        .Distinct()
+        .ToList();
+
+    // استخراج الأوقات المتوفرة من البيانات
+    var timeSlots = Model
+        .SelectMany(m => m.Teachers)
+        .SelectMany(t => t.Times)
+        .Select(time => time.Split(" - ")[1]) // استخراج الوقت من اليوم
+        .Distinct()
+        .ToList();
+}
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">
+        <h4>@ViewBag.ErrorMessage</h4>
+        <p>@ViewBag.ErrorDetails</p>
+        <pre>@ViewBag.StackTrace</pre>
+    </div>
+}
+
+<table class="table table-bordered text-center" id="scheduleTable">
+    <thead class="table-dark">
+        <tr>
+            <th>اليوم</th> <!-- العمود الأول للأيام -->
+            @foreach (var time in timeSlots)
+            {
+                <th>@time</th> <!-- عرض الأوقات في الترويسة -->
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var day in daysOfWeek)
+        {
+            <tr>
+                <td class="fw-bold">@day</td> <!-- عرض اليوم في العمود الأول -->
+                @foreach (var time in timeSlots)
+                {
+                    // العثور على المحاضرة المطابقة لليوم والوقت
+                    var lecture = Model
+                        .Where(l => l.Teachers.Any(t => t.Times.Contains(day + " - " + time)))
+                        .FirstOrDefault();
+
+                    if (lecture != null)
+                    {
+                        // عرض المحاضرة في الخلية المناسبة
+                        <td>
+                            <strong>@lecture.CourseName</strong><br />
+                            د. @lecture.Teachers.FirstOrDefault(t => t.Times.Contains(day + " - " + time))?.TeacherName <br />
+                            @lecture.Halls.FirstOrDefault(h => h.Times.Contains(day + " - " + time))?.HallName <br />
+                            عدد الساعات: @lecture.CourseHours
+                        </td>
+                    }
+                    else
+                    {
+                        <td>-</td> <!-- عرض فارغ إذا لم تكن هناك محاضرة في هذا الوقت -->
+                    }
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+ *@

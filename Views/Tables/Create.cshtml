@@ -1,0 +1,483 @@
+﻿@model Hall_Schedule.Models.Table
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = null;
+}
+<style>
+   /*  body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    } */
+
+    .container12 {
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        width: 500px;
+    }
+
+    .box {
+        border: 1px solid black;
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+        .form-group label {
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 70%;
+            border: none;
+            border-bottom: 1px solid black;
+            outline: none;
+            padding: 5px;
+            background: none;
+        }
+
+    .options {
+        margin-bottom: 20px;
+        padding: 0;
+        display: flex;
+        justify-content: space-between;
+        list-style: none;
+    }
+
+        .options li {
+            font-weight: bold;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+    .left {
+        text-align: left;
+        flex-grow: 1;
+    }
+
+    .right {
+        text-align: right;
+        flex-grow: 1;
+    }
+
+    .button-container {
+        text-align: left;
+    }
+
+    .button {
+        background-color: #673ab7;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        display: block;
+        width: 100px;
+        margin-right: auto; /* Keeps the button on the left */
+    }
+</style>
+<div class="container12">
+<div class="header">
+    <h1>اضافة جدول</h1>
+    <a asp-action="Index" class="close-btn">&times;</a>
+</div>
+<br />
+
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="box">
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="control-label">أيام التدريس</label>
+
+                <!-- حقل الإدخال لفتح القائمة -->
+                <div class="dropdown">
+                    <input type="text" class="form-control dropdown-toggle" id="teachingDaysInput" placeholder="اضغط لاختيار الأيام" readonly data-bs-toggle="dropdown" style="text-align: right;">
+
+                    <!-- حقل مخفي لإرسال البيانات -->
+                    <input type="hidden" name="WeekDays" id="hiddenTeachingDays">
+
+                    <!-- القائمة المنسدلة -->
+                    <ul class="dropdown-menu w-100 custom-dropdown" id="daysDropdown" style="text-align: right;">
+                        @if (ViewBag.DaysOfWeek != null)
+                        {
+                            @foreach (var day in ViewBag.DaysOfWeek)
+                            {
+                                <li class="dropdown-item custom-dropdown-item">
+                                    <input type="checkbox" class="form-check-input me-2 day-checkbox" value="@day.Value">
+                                    <label class="form-check-label">@day.Text</label>
+                                </li>
+                            }
+                        }
+                    </ul>
+                </div>
+
+                <span asp-validation-for="WeekDays" class="text-danger"></span>
+            </div>
+
+            <script>
+                $(document).ready(function () {
+                    // تحديث الحقل عند اختيار الأيام
+                    $(".day-checkbox").on("change", function () {
+                        var selectedDays = [];
+                        $(".day-checkbox:checked").each(function () {
+                            selectedDays.push($(this).val());
+                        });
+                        $("#teachingDaysInput").val(selectedDays.join(", "));
+                        $("#hiddenTeachingDays").val(selectedDays.join(",")); // تحديث الحقل المخفي
+                    });
+                });
+            </script>
+            <div class="form-group">
+                <label asp-for="SpecializationId" class="control-label">تحديد التخصص</label>
+                <select asp-for="SpecializationId" class="form-control" asp-items="ViewBag.SpecializationId" id="specializationDropdown">
+@*                     <option value="">-- اختر التخصص --</option>
+ *@                </select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Level" class="control-label">المستويات</label>
+                <select asp-for="Level" class="form-control" id="levelDropdown">
+                    <!-- سيتم ملء الخيارات باستخدام AJAX -->
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="CourseIds" class="control-label">المقررات</label>
+                <select asp-for="CourseIds" class="form-control" id="courseDropdown" multiple>
+                    <!-- سيتم ملء الخيارات باستخدام AJAX -->
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="FacultyMemberIds" class="control-label">أعضاء هيئة التدريس</label>
+                <select asp-for="FacultyMemberIds" class="form-control" id="facultyDropdown" multiple>
+                    <!-- سيتم ملء الخيارات باستخدام AJAX -->
+                </select>
+            </div>
+
+            <div class="form-group">
+
+                <label asp-for="GroupId" class="control-label">المجموعات</label>
+                <select asp-for="GroupId" class="form-control" id="groupDropdown">
+                    <!-- سيتم ملء الخيارات باستخدام AJAX -->
+                </select>
+            </div>
+
+
+
+
+
+
+
+
+            <div class="form-group">
+                <label asp-for="Student_count" class="control-label">عدد الطلاب</label>
+                <input asp-for="Student_count" type="text" id="studentCount" class="form-control" />
+            </div>
+
+
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+        </div>
+    </form>
+
+   
+
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // عند تغيير اختيار التخصص
+            $("#specializationDropdown").change(function () {
+                var specializationId = $(this).val();
+                console.log("Selected Specialization ID: ", specializationId);
+
+                if (specializationId) {
+                    // جلب المستويات المرتبطة بالتخصص
+                    $.ajax({
+                        url: '/Tables/GetLevelsBySpecialization',
+                        type: 'GET',
+                        data: { specializationId: specializationId },
+                        dataType: 'json',
+                        success: function (data) {
+                            console.log("Received Levels: ", data);
+                            var levelDropdown = $("#levelDropdown");
+                            levelDropdown.empty();
+                            levelDropdown.append('<option value="">-- اختر المستوى --</option>');
+                            $.each(data, function (index, level) {
+                                levelDropdown.append('<option value="' + level + '">' + level + '</option>');
+                            });
+                        },
+                        error: function (xhr, status, error) {
+                            console.error("Error fetching levels:", error);
+                        }
+                    });
+
+                    // جلب المقررات المرتبطة بالتخصص
+                    $.ajax({
+                        url: '/Tables/GetCoursesBySpecialization',
+                        type: 'GET',
+                        data: { specializationId: specializationId },
+                        dataType: 'json',
+                        success: function (data) {
+                            console.log("Received Courses: ", data);
+                            var courseDropdown = $("#courseDropdown");
+                            courseDropdown.empty();
+                            $.each(data, function (index, course) {
+                                courseDropdown.append('<option value="' + course.id + '">' + course.name + '</option>');
+                            });
+                        },
+                        error: function (xhr, status, error) {
+                            console.error("Error fetching courses:", error);
+                        }
+                    });
+                } else {
+                    $("#levelDropdown").empty();
+                    $("#groupDropdown").empty();
+                    $("#courseDropdown").empty();
+                    $("#facultyDropdown").empty();
+                }
+            });
+
+            // عند تغيير اختيار المستوى
+            $("#levelDropdown").change(function () {
+                var selectedLevel = $(this).val(); // المستوى كنص
+                console.log("Selected Level: ", selectedLevel);
+
+                if (selectedLevel) {
+                    // جلب المجموعات المرتبطة بالمستوى فقط
+                    $.ajax({
+                        url: '/Tables/GetGroupsByLevel', // الرابط إلى الدالة الجديدة
+                        type: 'GET',
+                        data: {
+                            level: selectedLevel // إرسال المستوى كنص
+                        },
+                        dataType: 'json',
+                        success: function (data) {
+                            console.log("Received Groups: ", data);
+                            var groupDropdown = $("#groupDropdown");
+                            groupDropdown.empty();
+                            groupDropdown.append('<option value="">-- اختر المجموعة --</option>');
+                            $.each(data, function (index, group) {
+                                groupDropdown.append('<option value="' + group.id + '">' + group.name + '</option>');
+                            });
+                        },
+                        error: function (xhr, status, error) {
+                            console.error("Error fetching groups:", error);
+                        }
+                    });
+                } else {
+                    $("#groupDropdown").empty();
+                }
+            });
+
+            // عند تغيير اختيار المجموعة
+            $("#groupDropdown").change(function () {
+                var selectedGroupId = $(this).val(); // معرف المجموعة
+                console.log("Selected Group ID: ", selectedGroupId);
+
+                if (selectedGroupId) {
+                    // جلب عدد الطلاب المرتبط بالمجموعة
+                    $.ajax({
+                        url: '/Tables/GetStudentCountByGroup',
+                        type: 'GET',
+                        data: { groupId: selectedGroupId },
+                        dataType: 'json',
+                        success: function (data) {
+                            console.log("Received Student Count: ", data);
+                            $("#studentCount").val(data); // عرض عدد الطلاب في الحقل المخصص
+                        },
+                        error: function (xhr, status, error) {
+                            console.error("Error fetching student count:", error);
+                            $("#studentCount").val("0"); // في حالة حدوث خطأ، يتم تعيين القيمة إلى 0
+                        }
+                    });
+                } else {
+                    $("#studentCount").val(""); // إذا لم يتم اختيار مجموعة، يتم تفريغ حقل عدد الطلاب
+                }
+            });
+
+            // عند اختيار مقرر يتم تحميل الدكاترة المرتبطين به
+            $("#courseDropdown").change(function () {
+                var selectedCourses = $(this).val();
+                $("#facultyDropdown").empty(); // تفريغ الحقل قبل تحديث البيانات
+
+                if (selectedCourses) {
+                    selectedCourses.forEach(courseId => {
+                        $.ajax({
+                            url: '/Tables/GetFacultyByCourse',
+                            type: 'GET',
+                            data: { courseId: courseId },
+                            dataType: 'json',
+                            success: function (data) {
+                                console.log("Received Faculty: ", data);
+                                $.each(data, function (index, faculty) {
+                                    $("#facultyDropdown").append('<option value="' + faculty.id + '">' + faculty.name + '</option>');
+                                });
+                            },
+                            error: function (xhr, status, error) {
+                                console.error("Error fetching faculty members:", error);
+                            }
+                        });
+                    });
+                }
+            });
+        });
+    </script>
+   @*  <script>
+        $(document).ready(function () {
+            // عند تغيير اختيار التخصص
+            $("#specializationDropdown").change(function () {
+                var specializationId = $(this).val();
+                console.log("Selected Specialization ID: ", specializationId);
+
+                if (specializationId) {
+                    // جلب المقررات
+                    $.ajax({
+                        url: '/Tables/GetCoursesBySpecialization',
+                        type: 'GET',
+                        data: { specializationId: specializationId },
+                        dataType: 'json',
+                        success: function (data) {
+                            console.log("Received Courses: ", data);
+                            var courseDropdown = $("#courseDropdown");
+                            courseDropdown.empty();
+                            $.each(data, function (index, course) {
+                                courseDropdown.append('<option value="' + course.id + '">' + course.name + '</option>');
+                            });
+                        },
+                        error: function (xhr, status, error) {
+                            console.error("Error fetching courses:", error);
+                        }
+                    });
+
+                    // جلب المجموعات
+                    $.ajax({
+                        url: '/Tables/GetGroupsBySpecialization',
+                        type: 'GET',
+                        data: { specializationId: specializationId },
+                        dataType: 'json',
+                        success: function (data) {
+                            console.log("Received Groups: ", data);
+                            var groupDropdown = $("#groupDropdown");
+                            groupDropdown.empty();
+                            $.each(data, function (index, group) {
+                                groupDropdown.append('<option value="' + group.id + '">' + group.name + '</option>');
+                            });
+                        },
+                        error: function (xhr, status, error) {
+                            console.error("Error fetching groups:", error);
+                        }
+                    });
+                } else {
+                    $("#courseDropdown").empty();
+                    $("#groupDropdown").empty();
+                    $("#facultyDropdown").empty();
+                }
+            });
+
+            // عند اختيار مقرر يتم تحميل الدكاترة المرتبطين به
+            $("#courseDropdown").change(function () {
+                var selectedCourses = $(this).val();
+                $("#facultyDropdown").empty(); // تفريغ الحقل قبل تحديث البيانات
+
+                if (selectedCourses) {
+                    selectedCourses.forEach(courseId => {
+                        $.ajax({
+                            url: '/Tables/GetFacultyByCourse',
+                            type: 'GET',
+                            data: { courseId: courseId },
+                            dataType: 'json',
+                            success: function (data) {
+                                console.log("Received Faculty: ", data);
+                                $.each(data, function (index, faculty) {
+                                    $("#facultyDropdown").append('<option value="' + faculty.id + '">' + faculty.name + '</option>');
+                                });
+                            },
+                            error: function (xhr, status, error) {
+                                console.error("Error fetching faculty members:", error);
+                            }
+                        });
+                    });
+                }
+            });
+
+            // عند تغيير اختيار المجموعة
+                         $("#groupDropdown").change(function () {
+            var groupId = $(this).val();
+            console.log("Selected Group ID: ", groupId);
+
+            if (groupId) {
+                // جلب المستويات المرتبطة بالمجموعة
+                $.ajax({
+                    url: '/Tables/GetLevelsByGroup',
+                    type: 'GET',
+                    data: { groupId: groupId },
+                    dataType: 'json',
+                    success: function (data) {
+                        console.log("Received Levels: ", data); // سجل للتحقق
+                        var levelDropdown = $("#levelDropdown");
+                        levelDropdown.empty(); // تفريغ الحقل قبل التحديث
+
+                        // إضافة المستويات إلى حقل المستويات
+                        $.each(data, function (index, level) {
+                            levelDropdown.append('<option value="' + level + '">' + level + '</option>');
+                        });
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("Error fetching levels:", error);
+                    }
+                });
+            } else {
+                $("#levelDropdown").empty(); // إذا لم يتم اختيار مجموعة، يتم تفريغ حقل المستويات
+            }
+        });
+
+             // عند تغيير اختيار المستوى
+        $("#levelDropdown").change(function () {
+            var selectedLevel = $(this).val(); // الحصول على القيمة المحددة
+            console.log("Selected Level: ", selectedLevel);
+
+            if (selectedLevel) {
+                // جلب عدد الطلاب المرتبط بالمستوى المحدد
+                $.ajax({
+                    url: '/Tables/GetStudentCountByLevel',
+                    type: 'GET',
+                    data: { level: selectedLevel },
+                    dataType: 'json',
+                    success: function (data) {
+                        console.log("Received Student Count: ", data); // سجل للتحقق
+                        $("#studentCount").val(data); // عرض عدد الطلاب في الحقل المخصص
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("Error fetching student count:", error);
+                        $("#studentCount").val("0"); // في حالة حدوث خطأ، يتم تعيين القيمة إلى 0
+                    }
+                });
+            } else {
+                $("#studentCount").val(""); // إذا لم يتم اختيار مستوى، يتم تفريغ حقل عدد الطلاب
+            }
+        });
+        });
+    </script>
+ *@

@@ -1,0 +1,21 @@
+﻿@model hall_schuiling.Models.Facility_info
+
+@{
+    ViewData["Title"] = "Delete";
+    Layout = null;
+}
+
+
+
+
+
+<div class="text-center">
+    <h3>هل أنت متأكد أنك تريد الحذف؟</h3>
+    <form asp-action="Delete">
+
+        <input type="hidden" asp-for="Id" />
+        <a asp-action="Index" class="btn btn-danger">الغاء  </a>|
+        <input type="submit" value="تاكيد الحذف" class="btn btn-danger" />
+
+    </form>
+</div>

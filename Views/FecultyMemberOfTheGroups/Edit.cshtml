@@ -1,0 +1,37 @@
+﻿@model hall_schuiling.Models.FecultyMemberOfTheGroup
+
+@{
+    ViewData["Title"] = "Edit";
+
+    Layout = null;
+}
+
+
+<div class="header">
+    <h1>تعديل اعضاء هيئة التدريس للمجموعات </h1>
+    <a asp-action="Index" class="close-btn">&times;</a>
+</div>
+<br />
+<form asp-action="Edit" class="editform">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="FacultyMemberId" class="control-label"></label>
+                <select asp-for="FacultyMemberId" class="form-control" asp-items="ViewBag.FacultyMemberId"></select>
+                <span asp-validation-for="FacultyMemberId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="GroupId" class="control-label"></label>
+                <select asp-for="GroupId" class="form-control" asp-items="ViewBag.GroupId"></select>
+                <span asp-validation-for="GroupId" class="text-danger"></span>
+            </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">الغاء</button>
+        <button type="submit" class="btn btn-primary">حفظ التعديلات </button>
+    </div>
+        </form>
+    
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

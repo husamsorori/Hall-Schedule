@@ -1,0 +1,168 @@
+﻿@model IEnumerable<hall_schuiling.Models.Course>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "_Layout";
+
+}
+
+<h1>المقررات</h1>
+<div class="table-container">
+    <button onclick="showFormDialog('Courses')" class="btn">إضافة</button>
+    <table>
+        <thead class="fixed-header">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Code)
+            </th>
+        
+            <th>
+                @Html.DisplayNameFor(model => model.TheoreticalHours)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PracticalHours)
+            </th>
+                
+              
+                <th>
+                    التخصص
+                </th>
+                <th>
+                    الدكتور
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Color)
+                </th>
+
+        
+            <th>
+               العمليات
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+                <tr class="highlight-row">
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Code)
+            </td>
+       
+            <td>
+                @Html.DisplayFor(modelItem => item.TheoreticalHours)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PracticalHours)
+            </td>
+                  
+                    <td>
+                        @foreach (var specializ_course in item.Specializ_courses)
+                        {
+                            <span>@specializ_course.Specializations.Name</span>
+
+                            <br />
+                        }
+                    </td>
+
+                    <td>
+                        @foreach (var specializ_course in item.Cource_Teachers)
+                        {
+                            <span>@specializ_course.FacultyMember.Name</span>
+
+                            <br />
+                        }
+                    </td>
+                    <td>
+                        <div style="width: 60px; height: 30px; background-color: @item.Color; border: 1px solid #000; border-radius: 5px;"></div>
+                    </td>
+           
+                    <td>
+                        <a class="btn btn-primary" onclick="showFormDialog('Courses',@item.Id)">تعديل</a> |
+                        <a class="btn btn-primary" onclick="showDeleteDialog('@item.Id')">حذف</a>
+
+                    </td>
+        </tr>
+}
+    </tbody>
+
+</table>
+</div>
+@Html.Partial("~/Views/Service/show.cshtml")
+
+@* <div class="modal" tabindex="-1" id="editModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body" id="editPartialContainer">
+                <!-- سيتم تحميل المحتوى هنا -->
+            </div>
+        </div>
+    </div>
+</div> *@
+@section Scripts {
+    <script>
+        @*      function showCreatDialog() {
+            $.ajax({
+                url: '/Courses/Create',
+                type: 'GET',
+                success: function (result) {
+                    $('#editPartialContainer').html(result); // تحميل النموذج داخل النافذة
+                    $('#editModal').modal('show'); // فتح النافذة المنبثقة
+                }
+            });
+        } *@
+
+      @*   function submitCreateForm() {
+            $.ajax({
+                url: '/Courses/Create',
+                type: 'POST',
+                data: $('#createForm').serialize(),
+                success: function (response) {
+                    if (response.success) {
+                        $('#editModal').modal('hide'); // إغلاق النافذة
+                        location.reload(); // تحديث الصفحة لعرض البيانات الجديدة
+                    } else {
+                        $('#editPartialContainer').html(response); // عرض الأخطاء داخل النافذة المنبثقة
+                    }
+                }
+            });
+        } *@
+
+
+  function showEditDialog(id) {
+        $.ajax({
+            url: '/Courses/Edit/' + id,  // قم بتمرير المعرف (ID) الخاص بالقاعة التي تريد تعديلها
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+
+
+                  function showDeleteDialog(id) {
+            $.ajax({
+                url: '/Courses/Delete/' + id,  // قم بتمرير المعرف (ID) الخاص بالقاعة التي تريد تعديلها
+                type: 'GET',
+                success: function (result) {
+                    // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                    $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                    // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                    $('#editModal').modal('show');
+                }
+            });
+        }
+    </script>
+
+
+}
+

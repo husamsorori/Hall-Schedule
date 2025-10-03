@@ -1,0 +1,111 @@
+﻿@model IEnumerable<hall_schuiling.Models.Hall>
+
+@{
+    ViewData["Title"] = "Hall";
+    Layout = "_Layout";
+}
+
+<h1>القاعات</h1>
+<div class="table-container">
+    <button onclick="showFormDialog('Halls')" class="btn">إضافة</button>
+    <a class="btn" asp-controller="HallTimes" asp-action="Index">  اوقات القاعات</a>
+<table >
+        <thead class="fixed-header">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.capacity)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Address)
+            </th>
+            <th>
+                النوع
+            </th>
+                <th>
+                    المبنى
+                </th>
+             <th>    العمليات
+              
+           </th> 
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+                <tr class="highlight-row">
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.capacity)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Address)
+            </td> 
+            <td>
+                @Html.DisplayFor(modelItem => item.Type)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Building.Name)
+            </td>
+            <td>
+                        <a class="btn btn-primary" onclick="showFormDialog('Halls',@item.Id)">تعديل</a> |
+
+                        <a class="btn btn-primary" onclick="showDeleteDialog('@item.Id')">حذف</a>
+                    </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+    @Html.Partial("~/Views/Service/show.cshtml")
+
+
+@* <script>
+    function showCreatDialog() {
+        $.ajax({
+            url: '/Halls/Create',  // تأكد من أن هذا هو الـ Action الصحيح
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script>
+<script>
+    function showEditDialog(id) {
+        $.ajax({
+            url: '/Halls/Edit/' + id,  // قم بتمرير المعرف (ID) الخاص بالقاعة التي تريد تعديلها
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script> *@
+</div>
+ <script>
+             function showDeleteDialog(id) {
+        $.ajax({
+            url: '/Halls/Delete/' + id,  // قم بتمرير المعرف (ID) الخاص بالقاعة التي تريد تعديلها
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script> 

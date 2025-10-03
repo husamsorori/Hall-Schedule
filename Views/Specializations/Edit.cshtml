@@ -1,0 +1,89 @@
+﻿@model hall_schuiling.Models.Specialization
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = null;
+}
+
+<div class="header">
+    <h1>تعديل بيانات التخصص</h1>
+    <a asp-action="Index" class="close-btn">&times;</a>
+</div>
+<br />
+<form id="formModal" onsubmit="submitForm('Specializations', @Model?.Id); return false;" class="editform">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    
+    <div class="form-group">
+        <label asp-for="Name" class="control-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+@*     <div class="form-group position-relative">
+        <label class="control-label">أيام التدريس</label>
+
+        <!-- حقل الإدخال لفتح القائمة -->
+        <div class="dropdown">
+            <input type="text" class="form-control dropdown-toggle" id="daysInput" placeholder="اضغط لاختيار الأيام" readonly data-bs-toggle="dropdown" style="text-align: right;">
+
+            <!-- حقل مخفي لإرسال البيانات -->
+            <input type="hidden" name="TeachingDays" id="TeachingDays">
+
+            <!-- القائمة المنسدلة بدون تأثير Bootstrap -->
+            <ul class="dropdown-menu w-100 custom-dropdown" id="daysDropdown" style="text-align: right;">
+                @if (ViewBag.DaysOfWeek != null)
+                {
+                    var selectedDays = Model.TeachingDays?.Split(',') ?? new string[] { }; // تقسيم الأيام المختارة إلى مصفوفة
+                    foreach (var day in ViewBag.DaysOfWeek)
+                    {
+                        // التحقق مما إذا كان اليوم موجودًا في الأيام المختارة
+                        var isChecked = selectedDays.ToList().Contains(day.Value) ? "checked" : "";
+                        <li class="dropdown-item custom-dropdown-item">
+                            <input type="checkbox" class="form-check-input me-2 day-checkbox" value="@day.Value" @isChecked>
+                            <label class="form-check-label">@day.Text</label>
+                        </li>
+                    }
+                }
+            </ul>
+        </div>
+
+        <span asp-validation-for="TeachingDays" class="text-danger"></span>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            // تحديث الحقل عند اختيار الأيام
+            $(".day-checkbox").on("change", function () {
+                var selectedDays = [];
+                $(".day-checkbox:checked").each(function () {
+                    selectedDays.push($(this).val());
+                });
+                $("#daysInput").val(selectedDays.join(", "));
+                $("#TeachingDays").val(selectedDays.join(",")); // تحديث الحقل المخفي
+            });
+
+            // إعداد الأيام المختارة عند تحميل الصفحة
+            var selectedDays = $("#TeachingDays").val().split(',').filter(function(day) { return day; });
+            selectedDays.forEach(function(day) {
+                $(".day-checkbox[value='" + day + "']").prop("checked", true).change(); // تحديث الحقل عند التحميل
+            });
+        });
+    </script>
+ *@
+    <div class="form-group">
+        <label asp-for="DepartmentId" class="control-label">القسم</label>
+        <select asp-for="DepartmentId" class="form-control" asp-items="ViewBag.DepartmentId"></select>
+        <span asp-validation-for="DepartmentId" class="text-danger"></span>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">الغاء</button>
+        <button type="submit" class="btn btn-primary">حفظ التغيرات </button>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

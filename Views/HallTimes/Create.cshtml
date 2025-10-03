@@ -1,0 +1,211 @@
+﻿@* @model hall_schuiling.Models.HallTime
+
+@{
+    ViewData["Title"] = "Create";
+
+    Layout = null;
+}
+
+
+<div class="header">
+    <h1>اضافة وقت القاعاة</h1>
+    <a asp-action="Index" class="close-btn">&times;</a>
+</div>
+<br />
+<form asp-action="Create" class="editform">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Time" class="control-label"></label>
+                <input asp-for="Time" class="form-control" />
+                <span asp-validation-for="Time" class="text-danger"></span>
+            </div>
+              <div class="form-group">
+                <label asp-for="Time" class="control-label"></label>
+                <input asp-for="Time" class="form-control" />
+                <span asp-validation-for="Time" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HallId" class="control-label"></label>
+                <select asp-for="HallId" class ="form-control" asp-items="ViewBag.HallId"></select>
+            </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">الغاء</button>
+        <button type="submit" class="btn btn-primary">حفظ التعديلات </button>
+    </div>
+        </form>
+   
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+ *@
+
+
+                @model hall_schuiling.Models.HallTime
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = null;
+}
+
+<style>
+    tableTaime {
+        border-collapse: collapse;
+        margin: 0 auto;
+        width: 70%;
+    }
+
+    .th1, .td1 {
+        border: 1px solid #800080;
+        padding: 10px;
+        text-align: center;
+    }
+
+    th {
+        background-color: #f5f5f5;
+        font-size: 14px;
+        color: #800080;
+    }
+
+    td input[type="checkbox"] {
+        transform: scale(1.5);
+    }
+
+    .btn {
+        background-color: #800080;
+        color: white;
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        margin-top: 20px;
+        cursor: pointer;
+    }
+
+        .btn:hover {
+            background-color: #5e005e;
+        }
+</style>
+
+
+
+<h1>اختيار الأيام والأوقات للقاعات</h1>
+<button onclick="showCreatDialog()" class="btn">تحديد 3 ساعات</button>
+@* <form id="formModal" onsubmit="submitForm('HallTimes', @Model?.Id); return false;" class="editform" class="editform" id="hallTimeForm">
+
+@* <form asp-action="Create" class="editform" id="hallTimeForm"> 
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div> *@
+<form id="formModal" onsubmit="submitForm('HallTimes', @Model?.Id); return false;" class="editform">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <table id="time-table">
+        <thead>
+            <tr>
+                <th class="th1">الأوقات</th>
+                <th class="th1">8:00-10:00</th>
+                <th class="th1">10:00-12:00</th>
+                <th class="th1">12:00-2:00</th>
+                <th class="th1">2:00-4:00</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr data-day="السبت">
+                <th class="th1">السبت</th>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="السبت-8:00-10:00"></td>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="السبت-10:00-12:00"></td>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="السبت-12:00-2:00"></td>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="السبت-2:00-4:00"></td>
+            </tr>
+            <!-- أضف بقية الأيام بنفس النمط -->
+            <tr data-day="الأحد">
+                <th class="th1">الأحد</th>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الأحد-8:00-10:00"></td>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الأحد-10:00-12:00"></td>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الأحد-12:00-2:00"></td>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الأحد-2:00-4:00"></td>
+            </tr>
+            <tr data-day="الاثنين">
+                <th class="th1">الاثنين</th>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الاثنين-8:00-10:00"></td>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الاثنين-10:00-12:00"></td>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الاثنين-12:00-2:00"></td>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الاثنين-2:00-4:00"></td>
+            </tr>
+            <tr data-day="الثلاثاء">
+                <th class="th1">الثلاثاء</th>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الثلاثاء-8:00-10:00"></td>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الثلاثاء-10:00-12:00"></td>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الثلاثاء-12:00-2:00"></td>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الثلاثاء-2:00-4:00"></td>
+            </tr>
+            <tr data-day="الأربعاء">
+                <th class="th1">الأربعاء</th>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الأربعاء-8:00-10:00"></td>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الأربعاء-10:00-12:00"></td>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الأربعاء-12:00-2:00"></td>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الأربعاء-2:00-4:00"></td>
+            </tr>
+            <tr data-day="الخميس">
+                <th class="th1">الخميس</th>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الخميس-8:00-10:00"></td>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الخميس-10:00-12:00"></td>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الخميس-12:00-2:00"></td>
+                <td class="td1"><input type="checkbox" name="timeSlots" value="الخميس-2:00-4:00"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="form-group">
+        <label for="HallId" class="control-label">اختر القاعة</label>
+        <select id="HallId" name="HallId" class="form-control" asp-items="ViewBag.HallId"></select>
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="اضافة" class="btn btn-primary" />
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        function saveHallData() {
+            var selectedTimeSlots = [];
+            $('input[name="timeSlots"]:checked').each(function () {
+                selectedTimeSlots.push($(this).val());
+            });
+
+            var hallId = $('#HallId').val();
+
+            $.ajax({
+                url: '@Url.Action("Create", "Halls")', // تأكد من اسم الكنترولر الصحيح
+                type: 'POST',
+                data: {
+                    timeSlots: selectedTimeSlots,
+                    hallId: hallId
+                },
+                success: function (response) {
+                    alert('تم الحفظ بنجاح');
+                },
+                error: function (xhr, status, error) {
+                    alert('حدث خطأ أثناء الحفظ');
+                }
+            });
+        }
+    </script>
+}
+@Html.Partial("~/Views/Service/show.cshtml")
+
+<script>
+    function showCreatDialog() {
+        $.ajax({
+            url: '/HallTimes/Create2',  // تأكد من أن هذا هو الـ Action الصحيح
+            type: 'GET',
+            success: function (result) {
+                // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                $('#editModal').modal('show');
+            }
+        });
+    }
+</script>

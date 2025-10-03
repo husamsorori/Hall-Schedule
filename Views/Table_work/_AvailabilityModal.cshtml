@@ -1,0 +1,34 @@
+﻿@model List<dynamic>
+
+<h3>المقررات في القسم المحدد</h3>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>المقرر</th>
+            <th>المدرسون</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var course in Model)
+        {
+            <tr>
+                <td>@course.CourseName</td>
+                <td>
+                    @if (course.Teachers.Any())
+                    {
+                        <ul>
+                            @foreach (var teacher in course.Teachers)
+                            {
+                                <li>@teacher</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span>لا يوجد مدرسون</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

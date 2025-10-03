@@ -1,0 +1,123 @@
+﻿@model hall_schuiling.Models.FacultyMember
+
+@{
+
+    Layout = null;
+}
+
+
+
+<div class="header">
+    <h1>اضافة بيانات المنشاة</h1>
+    <a asp-action="Index" class="close-btn" aria-label="Close">&times;</a>
+
+</div>
+<br />
+<form id="formModal" onsubmit="submitForm1('FacultyMembers', @Model?.Id); return false;" class="editform" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+  
+
+    <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Specialization" class="control-label"></label>
+                <input asp-for="Specialization" class="form-control" />
+                <span asp-validation-for="Specialization" class="text-danger"></span>
+            </div> 
+            <div class="form-group">
+        <label asp-for="Phone" class="control-label"></label>
+        <input asp-for="Phone" class="form-control" />
+        <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+
+    <div class="form-group">
+        <label asp-for="AcademicDegree" class="control-label">اختر الدرجة العلمية</label>
+        <select asp-for="AcademicDegree" class="form-control" asp-items="ViewBag.DaysOfWeek">
+            <option value="">لم يحدد بعد</option>
+        </select>
+        <span asp-validation-for="AcademicDegree" class="text-danger"></span>
+    </div>
+           
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Experience" class="control-label"></label>
+                <input asp-for="Experience" class="form-control" />
+                <span asp-validation-for="Experience" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WhatsAppNumber" class="control-label"></label>
+                <input asp-for="WhatsAppNumber" class="form-control" />
+                <span asp-validation-for="WhatsAppNumber" class="text-danger"></span>
+            </div>
+        
+    <div class="form-group">
+        <label asp-for="Cv" class="control-label"></label>
+
+        <div class="custom-file">
+            <input type="file" asp-for="Cv" class="custom-file-input" id="cvInput" style="display: none;" />
+            <label for="cvInput" class="btn btn-primary">رفع ملف</label>
+            <span id="cvFileName" class="text-muted ms-2">لم يتم اختيار ملف</span>
+        </div>
+
+        <span asp-validation-for="Cv" class="text-danger"></span>
+    </div>
+
+    <script>
+        document.getElementById("cvInput").addEventListener("change", function() {
+            var fileName = this.files.length > 0 ? this.files[0].name : "لم يتم اختيار ملف";
+            document.getElementById("cvFileName").textContent = fileName;
+        });
+    </script>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">الغاء</button>
+        <button type="submit" class="btn btn-primary"> اضافة</button>
+    </div>
+        </form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        function submitForm1(controllerName, id) {
+            var formData = new FormData(document.getElementById("formModal"));
+
+            $.ajax({
+                url: '/' + controllerName + '/Create',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() }, // دعم حماية CSRF
+                beforeSend: function () {
+                    // تعطيل زر الإرسال لمنع التكرار
+                    $("button[type=submit]").prop("disabled", true).text("جاري رفع ملف...");
+                },
+                success: function (response) {
+                    if (response.success) {
+                        // alert("تمت الإضافة بنجاح!");
+                        location.reload(); // تحديث الصفحة بعد الإضافة
+                    } else {
+                    }
+                },
+                error: function () {
+                    alert("فشل الاتصال بالخادم، حاول لاحقًا.");
+                },
+                complete: function () {
+                    // إعادة تفعيل زر الإرسال بعد انتهاء العملية
+                    $("button[type=submit]").prop("disabled", false).text("إضافة");
+                }
+            });
+        }
+    </script>
+}

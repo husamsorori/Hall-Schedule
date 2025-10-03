@@ -1,0 +1,87 @@
+﻿
+/* تثبيت القائمة الجانبية في الجانب الأيمن */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #f8f8f8;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+.sidebar {
+    width: 210px;
+    background-color: #a17de0;
+    color: white;
+    height: 100vh; /* تأخذ ارتفاع الشاشة بالكامل */
+    position: fixed; /* تثبيت القائمة */
+    top: 0;
+    right: 0;
+    padding: 20px 0;
+    border-radius: 10px 0 0 10px;
+    overflow-y: auto; /* إضافة شريط التمرير إذا لزم الأمر */
+    z-index: 1000; /* التأكد من أن القائمة تظهر فوق المحتوى */
+}
+
+
+
+
+/* تنسيق الجدول */
+.table-container {
+    margin: 2px auto;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    overflow-x: auto; /* جعل الجدول قابل للتمرير أفقيًا */
+    height: calc(100vh - 100px); /* ارتفاع ثابت للجدول */
+    overflow-y: auto; /* تمكين التمرير العمودي للصفوف */
+    scrollbar-width: none; /* لإخفاء الشريط في Firefox*/
+    -ms-overflow-style: none; /* لإخفاء الشريط في Internet Explorer و Edge القديم */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+th {
+    background-color: #a17de0;
+    color: white;
+}
+
+.fixed-header th {
+    position: sticky;
+    top: 0;
+    background-color: #a17de0;
+    z-index: 1;
+}
+.header-bar {
+    background-color: #f0f0f0;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 2px solid #ddd;
+    margin-top: 10px; /* المسافة بين الهيدر والشريط */
+
+
+
+
+    width: 50px;
+    height: 50px;
+    margin-right: 20px;
+    border-radius: 50%;
+}
+
+.header-name {
+    font-size: 24px;
+    font-family: 'Arial', sans-serif
+}

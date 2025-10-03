@@ -1,0 +1,71 @@
+﻿@model IEnumerable<hall_schuiling.Models.Department>
+
+@{
+    ViewData["Title"] = "Department";
+    Layout = "_Layout";
+
+    // Layout = null;
+}
+
+<h1>الاقسام</h1>
+<div class="table-container">
+    <button onclick="showFormDialog('Departments')" class="btn">إضافة</button>
+
+    @* button onclick="showCreatDialog()" class="btn">إضافة</button> *@
+    <table>
+        <thead class="fixed-header">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+
+            <th>
+               الكلية
+            </th>
+            <th>
+                العمليات
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.College.Name)
+            </td>
+
+                <td>
+                     <a class="btn btn-primary" onclick="showFormDialog('Departments',@item.Id)">تعديل</a> |
+
+                    @* <a class="btn btn-primary" onclick="showEditDialog('@item.Id')">تعديل</a> | *@
+                        <a class="btn btn-primary" onclick="showDeleteDialog('@item.Id')">حذف</a>
+                    </td>
+        </tr>
+}
+    </tbody>
+</table>
+</div>
+@Html.Partial("~/Views/Service/show.cshtml")
+
+@* @Html.Partial("~/Views/Service/show.cshtml") *@
+@section Scripts{
+<script>
+ 
+                  function showDeleteDialog(id) {
+            $.ajax({
+                    url: '/Departments/Delete/' + id,  // قم بتمرير المعرف (ID) الخاص بالقاعة التي تريد تعديلها
+                type: 'GET',
+                success: function (result) {
+                    // ضع المحتوى الذي تم تحميله في العنصر داخل Modal
+                    $('#editPartialContainer').html(result);  // تحميل الـ Partial View داخل العنصر الذي يحتوي على المحتوى
+
+                    // بعد تحميل المحتوى، افتح الـ Modal لعرض المحتوى بشكل منبثق
+                    $('#editModal').modal('show');
+                }
+            });
+        }
+</script>
+}
